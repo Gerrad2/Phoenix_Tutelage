@@ -247,7 +247,7 @@ export default function HomePage() {
                     <article className="exam-card jamb-card">
                         <div className="exam-card-mark">JAMB</div>
 
-                        <div className="exam-card-content">
+                        <div className="exam-card-content" data-phoenix-reveal>
                             <span className="exam-label">UNIVERSITY ENTRANCE</span>
                             <h3>JAMB / UTME</h3>
                             <p>
@@ -265,7 +265,7 @@ export default function HomePage() {
                     <article className="exam-card waec-card">
                         <div className="exam-card-mark">WAEC</div>
 
-                        <div className="exam-card-content">
+                        <div className="exam-card-content" data-phoenix-reveal>
                             <span className="exam-label">SECONDARY SCHOOL</span>
                             <h3>WAEC / WASSCE</h3>
                             <p>

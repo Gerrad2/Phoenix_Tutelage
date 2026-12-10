@@ -47,14 +47,17 @@ export default function PhoenixAnimations() {
                 });
 
                 // REUSABLE SCROLL REVEALS
+
+                // REUSABLE SCROLL REVEALS
                 gsap.utils
                     .toArray<HTMLElement>("[data-phoenix-reveal]")
                     .forEach((element) => {
                         gsap.from(element, {
-                            y: 35,
+                            y: 38,
                             autoAlpha: 0,
-                            duration: 0.8,
+                            duration: 0.9,
                             ease: "power3.out",
+                            clearProps: "all",
                             scrollTrigger: {
                                 trigger: element,
                                 start: "top 88%",
@@ -62,6 +65,7 @@ export default function PhoenixAnimations() {
                             },
                         });
                     });
+
             }
         );
 
