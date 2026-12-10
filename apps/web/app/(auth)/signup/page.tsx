@@ -10,7 +10,7 @@
 
 import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
-import { Field, PasswordField } from '../../../components/auth/field';
+import { Field, PasswordField } from '../../components/auth/field';
 
 type Errors = { email?: string; password?: string };
 
