@@ -1,0 +1,3 @@
+# Phoenix Background prompt
+
+Create a subtle, premium background treatment for Phoenix learning screens. Use a deep navy-to-near-black base with very faint cool light, fine distant star-like points, and a few restrained geometric light trails inspired by the supplied motion reference. Keep the effect low contrast and atmospheric so cards, text, and buttons remain the focus and easy to read. Use Phoenix blue sparingly; avoid extra accent colours, bright flashes, busy particles, or distracting movement. Keep animation slow and lightweight, and show a still background when reduced motion is enabled.

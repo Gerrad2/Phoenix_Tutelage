@@ -1,0 +1,95 @@
+/*
+ * globals.css
+ *
+ * The styles for the whole app: brand colours, base text, focus rings,
+ * the frosted "glass" panel used by the login and sign-up pages, and the
+ * rule that turns off movement for people who asked for less motion.
+ */
+
+/* Load Tailwind. It reads the class names in our files and writes the matching CSS.
+   Without this line, no class names work. */
+@import "tailwindcss";
+
+/* Brand colours and font. Each name becomes a class:
+   --color-brand-navy gives bg-brand-navy, text-brand-navy, border-brand-navy, and so on. */
+@theme {
+  --color-brand-navy: #0a1f5c;        /* header and hero bands */
+  --color-brand-navy-deep: #071640;   /* footer */
+  --color-brand-royal: #1a3fa6;       /* lighter navy for cards on navy bands */
+  --color-brand-blue: #2563eb;        /* links, step numbers, primary accents */
+  --color-brand-yellow: #fcc800;      /* main buttons and highlight words */
+  --color-brand-sky: #eef4ff;         /* light page bands */
+  --color-brand-ink: #0b1f5c;         /* dark text on light backgrounds */
+
+  /* Older names still used by the login and sign-up pages. Keep until those pages are rebuilt. */
+  --color-navy-950: #03050f;
+  --color-navy-900: #0a1222;
+
+  /* The font from layout.tsx. Tailwind uses this for every piece of text. */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+/* A scrollbar that stays hidden but still lets the element scroll.
+   Used for the swipeable exam row on phones. */
+@utility no-scrollbar {
+  scrollbar-width: none;            /* Firefox */
+  &::-webkit-scrollbar {
+    display: none;                  /* Chrome, Edge, Safari */
+  }
+}
+
+/* Base styles: defaults for every page. Utility classes on an element can still override them. */
+@layer base {
+  html {
+    scroll-behavior: smooth;        /* "See how it works" glides down the page */
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* A visible ring when someone uses the Tab key. Yellow shows on both white and navy.
+     Never remove this, or keyboard users cannot see where they are. */
+  :focus-visible {
+    outline: 3px solid var(--color-brand-yellow);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  /* Buttons and links change colour smoothly, instead of snapping. */
+  a,
+  button {
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, filter 0.2s ease;
+  }
+}
+
+/* Reusable component styles. */
+@layer components {
+  /* glass: the frosted panel used by the login and sign-up pages.
+     It blurs whatever sits behind it and adds a thin light edge on top. */
+  .glass {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%); /* Safari needs the prefixed version */
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 20px 50px -30px rgba(0, 0, 0, 0.7);
+  }
+}
+
+/* Reduced motion: for people who turned off animations in their device settings.
+   Smooth scrolling is switched off, and transitions shrink to almost nothing.
+   The GSAP animations check the same setting in their own components. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

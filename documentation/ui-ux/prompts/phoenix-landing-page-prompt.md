@@ -1,0 +1,13 @@
+# Phoenix Landing Page and Hero prompt
+
+Design a premium, responsive public landing page for Phoenix, a student learning and exam-preparation platform. Use the supplied references for visual direction: a cinematic hero animation, bold headline and clear calls to action, followed by clean feature sections with strong spacing and simple cards. The Cosmos tunnel scene and eye-like light animation can inspire the hero visual. Do not copy reference brands, security-company wording, or their identities.
+
+Use Phoenix's dark navy and near-black foundation, white headlines, muted grey supporting text, and restrained Phoenix blue accents. Keep the opening screen focused: Phoenix branding and simple navigation, a short learning-focused headline, one sentence explaining the benefit, a primary action such as “Get started,” and a secondary action such as “Explore learning.” Add subtle abstract educational visuals or restrained motion in the hero background; keep text readable and avoid visual noise.
+
+Also use the supplied Axle city-interface image as visual inspiration for the hero composition: an immersive wide scene, clean floating glass panels, small progress indicators, and a clear call to action. Replace the city, transport, emissions, and mobility data with Phoenix learning imagery and truthful student-learning highlights, such as subjects, practice progress, or study streaks. Keep the panels sparse and readable, use Phoenix blue instead of the reference's orange, and do not make the page look like a transport control dashboard.
+
+Below the hero, introduce Phoenix's value with a concise feature section and three cards, such as Daily Study Missions, Exam Practice, and Ask Pheo. Follow with a larger visual section that shows how Phoenix helps students build confidence and track progress, then finish with a clear sign-up call to action and a simple footer. Keep this as a public marketing page, not the logged-in student dashboard.
+
+Use the supplied Vantix footer clip as inspiration for the footer: a deep navy base, a soft blue/cyan glow or abstract light shape above, a short Phoenix sign-up message with one link, the Phoenix mark, and grouped site and legal links. Add a compact lower row for social links and copyright. Keep the glow subtle, use Phoenix's own wording and branding, and stack the groups neatly on mobile.
+
+Use a clear heading hierarchy, concise student-friendly copy, consistent spacing, accessible contrast, keyboard focus states, and responsive layouts. On phones, stack the feature cards, simplify navigation, keep calls to action easy to tap, and reduce background motion. Respect reduced-motion preferences. Make the page feel trustworthy, modern, and focused on helping students learn.
