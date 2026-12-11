@@ -1,6 +1,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import PhoenixAnimations from "../components/phoenix-animations";
+import { motion } from "motion/react";
+import AnimatedFeatureIcon from "../components/animated-feature-icon";
+import AnimatedLink from "../components/animated-link";
+import AnimatedCard from "../components/animated-card";
 
 
 const features = [
@@ -146,10 +151,11 @@ function FeatureIcon({ name }: { name: string }) {
 export default function HomePage() {
     return (
         <main className="homepage">
-
+            <PhoenixAnimations />
             {/* HERO SECTION */}
             <section className="hero-section">
                 <div className="hero-background-glow" />
+                <div className="hero-particles" aria-hidden="true" />
 
                 <div className="hero-container">
                     <div className="hero-content">
@@ -172,13 +178,16 @@ export default function HomePage() {
                         </p>
 
                         <div className="hero-actions">
-                            <Link href="/register" className="hero-primary-button">
+                            <AnimatedLink href="/signup" className="hero-primary-button">
                                 Get Started <span>→</span>
-                            </Link>
+                            </AnimatedLink>
 
-                            <Link href="/explore" className="hero-secondary-button">
+                            <a
+                                href="#exam-paths"
+                                className="hero-secondary-button"
+                            >
                                 Explore Learning
-                            </Link>
+                            </a>
                         </div>
 
                         <div className="hero-trust">
@@ -186,6 +195,7 @@ export default function HomePage() {
                             A smarter way to prepare for your examinations
                         </div>
                     </div>
+
 
                     <div className="hero-artwork">
                         <Image
@@ -196,58 +206,57 @@ export default function HomePage() {
                             sizes="(max-width: 760px) 100vw, 50vw"
                             className="hero-image"
                         />
-
-                        <div className="hero-info-card jamb-info-card">
-                            <span className="info-card-icon">J</span>
-                            <div>
-                                <strong>JAMB Preparation</strong>
-                                <small>Study. Practise. Excel.</small>
-                            </div>
-                        </div>
-
-                        <div className="hero-info-card waec-info-card">
-                            <span className="info-card-icon">W</span>
-                            <div>
-                                <strong>WAEC Preparation</strong>
-                                <small>Learn. Practise. Pass.</small>
-                            </div>
-                        </div>
                     </div>
+
                 </div>
 
                 {/* FEATURE STRIP */}
                 <div className="feature-strip">
                     {features.map((feature) => (
-                        <article className="feature-item" key={feature.title}>
-                            <span className="feature-icon">
+                        <AnimatedCard className="feature-item" key={feature.title}>
+
+                            <AnimatedFeatureIcon>
                                 <FeatureIcon name={feature.icon} />
-                            </span>
+                            </AnimatedFeatureIcon>
+
 
                             <div>
                                 <h3>{feature.title}</h3>
                                 <p>{feature.description}</p>
                             </div>
-                        </article>
+                        </AnimatedCard>
                     ))}
                 </div>
             </section>
 
             {/* EXAMINATION PATHS */}
-            <section className="exam-section" data-phoenix-reveal>
+
+            <section
+                id="exam-paths"
+                className="exam-section"
+                data-phoenix-reveal
+            >
                 <div className="section-heading">
-                    <span className="section-eyebrow">YOUR LEARNING JOURNEY</span>
-                    <h2>Choose Your Examination Path</h2>
-                    <p>
+                    <span className="section-eyebrow" data-phoenix-reveal-child>
+                        YOUR LEARNING JOURNEY
+                    </span>
+                    <h2 data-phoenix-reveal-child>
+                        Choose Your Examination Path
+                    </h2>
+                    <p data-phoenix-reveal-child>
                         Start preparing with a learning experience built around
                         your examination goals.
                     </p>
                 </div>
 
                 <div className="exam-grid">
-                    <article className="exam-card jamb-card">
+                    <AnimatedCard
+                        className="exam-card jamb-card"
+                        data-phoenix-reveal-child
+                    >
                         <div className="exam-card-mark">JAMB</div>
 
-                        <div className="exam-card-content" data-phoenix-reveal>
+                        <div className="exam-card-content">
                             <span className="exam-label">UNIVERSITY ENTRANCE</span>
                             <h3>JAMB / UTME</h3>
                             <p>
@@ -256,16 +265,19 @@ export default function HomePage() {
                                 performance tracking.
                             </p>
 
-                            <Link href="/explore/jamb" className="exam-link">
-                                Explore JAMB Preparation <span>→</span>
-                            </Link>
+                            <AnimatedLink href="/signup" className="exam-link">
+                                Get Started with JAMB <span>→</span>
+                            </AnimatedLink>
                         </div>
-                    </article>
+                    </AnimatedCard>
 
-                    <article className="exam-card waec-card">
+                    <AnimatedCard
+                        className="exam-card waec-card"
+                        data-phoenix-reveal-child
+                    >
                         <div className="exam-card-mark">WAEC</div>
 
-                        <div className="exam-card-content" data-phoenix-reveal>
+                        <div className="exam-card-content">
                             <span className="exam-label">SECONDARY SCHOOL</span>
                             <h3>WAEC / WASSCE</h3>
                             <p>
@@ -273,42 +285,62 @@ export default function HomePage() {
                                 and prepare confidently for your examinations.
                             </p>
 
-                            <Link href="/explore/waec" className="exam-link">
-                                Explore WAEC Preparation <span>→</span>
-                            </Link>
+                            <AnimatedLink href="/signup" className="exam-link">
+                                Get Started with WAEC <span>→</span>
+                            </AnimatedLink>
                         </div>
-                    </article>
+                    </AnimatedCard>
                 </div>
             </section>
 
+
             {/* HOW IT WORKS */}
             <section className="how-section" data-phoenix-reveal>
+
                 <div className="section-heading">
-                    <span className="section-eyebrow">YOUR JOURNEY STARTS HERE</span>
-                    <h2>How Phoenix Works</h2>
-                    <p>
+                    <span className="section-eyebrow" data-phoenix-reveal-child>
+                        YOUR JOURNEY STARTS HERE
+                    </span>
+
+                    <h2 data-phoenix-reveal-child>How Phoenix Works</h2>
+
+                    <p data-phoenix-reveal-child>
                         Everything you need to move from preparation to progress.
                     </p>
                 </div>
 
+
+
                 <div className="steps-grid">
                     {steps.map((step) => (
-                        <article className="step-card" key={step.number}>
+                        <AnimatedCard
+                            className="step-card"
+                            key={step.number}
+                            data-phoenix-reveal-child
+                        >
                             <span className="step-number">{step.number}</span>
                             <div className="step-line" />
                             <h3>{step.title}</h3>
                             <p>{step.description}</p>
-                        </article>
+                        </AnimatedCard>
                     ))}
                 </div>
             </section>
 
             {/* WHY PHOENIX */}
+
+            {/* WHY PHOENIX */}
             <section className="benefits-section" data-phoenix-reveal>
                 <div className="section-heading">
-                    <span className="section-eyebrow">THE PHOENIX DIFFERENCE</span>
-                    <h2>More Than Just Exam Practice</h2>
-                    <p>
+                    <span className="section-eyebrow" data-phoenix-reveal-child>
+                        THE PHOENIX DIFFERENCE
+                    </span>
+
+                    <h2 data-phoenix-reveal-child>
+                        More Than Just Exam Practice
+                    </h2>
+
+                    <p data-phoenix-reveal-child>
                         A connected learning environment designed to support
                         your entire academic preparation journey.
                     </p>
@@ -316,30 +348,49 @@ export default function HomePage() {
 
                 <div className="benefits-grid">
                     {benefits.map((benefit) => (
-                        <article className="benefit-card" key={benefit.title}>
+                        <AnimatedCard
+                            className="benefit-card"
+                            key={benefit.title}
+                            data-phoenix-reveal-child
+                        >
                             <span className="benefit-icon">{benefit.icon}</span>
                             <h3>{benefit.title}</h3>
                             <p>{benefit.description}</p>
-                        </article>
+                        </AnimatedCard>
                     ))}
                 </div>
             </section>
 
+
+            {/* FINAL CALL TO ACTION */}
+
             {/* FINAL CALL TO ACTION */}
             <section className="final-cta" data-phoenix-reveal>
                 <div>
-                    <span className="section-eyebrow">YOUR NEXT CHAPTER STARTS HERE</span>
-                    <h2>Ready to Take Your Learning Further?</h2>
-                    <p>
+                    <span
+                        className="section-eyebrow"
+                        data-phoenix-reveal-child
+                    >
+                        YOUR NEXT CHAPTER STARTS HERE
+                    </span>
+
+                    <h2 data-phoenix-reveal-child>
+                        Ready to Take Your Learning Further?
+                    </h2>
+
+                    <p data-phoenix-reveal-child>
                         Join Phoenix Tutelage and take control of your
                         examination preparation.
                     </p>
                 </div>
 
-                <Link href="/register" className="hero-primary-button">
-                    Join Phoenix <span>→</span>
-                </Link>
+                <div data-phoenix-reveal-child>
+                    <AnimatedLink href="/signup" className="hero-primary-button">
+                        Join Phoenix <span>→</span>
+                    </AnimatedLink>
+                </div>
             </section>
+
 
             {/* FOOTER */}
             <footer className="site-footer">
@@ -366,7 +417,7 @@ export default function HomePage() {
                     <div>
                         <h3>Account</h3>
                         <Link href="/login">Login</Link>
-                        <Link href="/register">Create Account</Link>
+                        <Link href="/signup">Create Account</Link>
                     </div>
                 </div>
 

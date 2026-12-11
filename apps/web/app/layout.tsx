@@ -1,7 +1,6 @@
 
 import type { Metadata } from "next";
 import SiteHeader from "./components/site-header";
-import PhoenixAnimations from "./components/phoenix-animations";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,7 +18,6 @@ export default function RootLayout({
         <html lang="en">
             <body>
                 <SiteHeader />
-                <PhoenixAnimations />
                 {children}
             </body>
         </html>
