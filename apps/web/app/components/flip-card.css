@@ -1,0 +1,74 @@
+/* =========================================
+   PHOENIX — REUSABLE 3D FLIP CARD
+========================================= */
+
+.phoenix-flip-card {
+    perspective: 1200px;
+    outline: none;
+    cursor: pointer;
+}
+
+.phoenix-flip-card__inner {
+    position: relative;
+    width: 100%;
+    min-height: inherit;
+    transform-style: preserve-3d;
+    transition: transform 750ms cubic-bezier(0.2, 0.72, 0.2, 1);
+}
+
+.phoenix-flip-card__face {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: inherit;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.phoenix-flip-card__front {
+    position: relative;
+    z-index: 1;
+}
+
+.phoenix-flip-card__back {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: inherit;
+    padding: inherit;
+    background: color-mix(in srgb, var(--surface-solid) 78%, transparent);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transform: rotateY(180deg);
+}
+
+.phoenix-flip-card.is-flipped .phoenix-flip-card__inner {
+    transform: rotateY(180deg);
+}
+
+.phoenix-flip-card:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 5px;
+    border-radius: inherit;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .phoenix-flip-card:not(.is-flipped):hover .phoenix-flip-card__inner {
+        transform: rotateY(180deg);
+    }
+}
+
+.phoenix-flip-card[data-reduced-motion="true"] .phoenix-flip-card__inner {
+    transition-duration: 0.01ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .phoenix-flip-card__inner {
+        transition-duration: 0.01ms;
+    }
+}
