@@ -394,7 +394,10 @@ export default function HomePage() {
                                                 <p>{exam.description}</p>
 
                                                 <span className="flip-card-hint">
-                                                    Explore examination details
+                                                    Hover or click to learn more
+                                                    <span className="flip-card-hint-icon">
+                                                        ⬆
+                                                    </span>
                                                     <ArrowIcon />
                                                 </span>
                                             </>

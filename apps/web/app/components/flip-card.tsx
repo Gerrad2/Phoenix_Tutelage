@@ -38,6 +38,9 @@ export default function FlipCard({
     label,
 }: FlipCardProps) {
     const [isFlipped, setIsFlipped] = useState(false);
+    const [isHovered, setIsHovered] = useState(false);
+
+    const showBack = isFlipped || isHovered;
     const shouldReduceMotion = useReducedMotion();
 
     function toggleFlip() {
@@ -64,7 +67,7 @@ export default function FlipCard({
 
     return (
         <div
-            className={`phoenix-flip-card ${isFlipped ? "is-flipped" : ""} ${className}`}
+            className={`phoenix-flip-card ${showBack ? "is-flipped" : ""} ${className}`}
             data-reduced-motion={shouldReduceMotion ? "true" : "false"}
             role="group"
             tabIndex={0}
@@ -72,6 +75,8 @@ export default function FlipCard({
             aria-expanded={isFlipped}
             onClick={handleClick}
             onKeyDown={handleKeyDown}
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
         >
             <div className="phoenix-flip-card__inner">
                 <div

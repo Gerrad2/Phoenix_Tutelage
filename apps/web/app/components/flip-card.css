@@ -63,6 +63,12 @@
     transform: rotateY(180deg);
 }
 
+/* Flip animation */
+
+.phoenix-flip-card.is-flipped .phoenix-flip-card__inner {
+    transform: rotateY(180deg);
+}
+
 /* Front face */
 
 .examination-flip-front {
