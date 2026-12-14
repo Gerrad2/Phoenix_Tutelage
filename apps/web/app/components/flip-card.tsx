@@ -1,6 +1,11 @@
 "use client";
 
-import { useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import {
+    useState,
+    type KeyboardEvent,
+    type MouseEvent,
+    type ReactNode,
+} from "react";
 import { useReducedMotion } from "motion/react";
 import "./flip-card.css";
 
@@ -14,8 +19,14 @@ interface FlipCardProps {
 }
 
 function isInteractiveElement(target: EventTarget | null) {
-    return target instanceof Element &&
-        Boolean(target.closest("a, button, input, textarea, select, summary, [data-no-flip]"));
+    return (
+        target instanceof Element &&
+        Boolean(
+            target.closest(
+                "a, button, input, textarea, select, summary, [data-no-flip]"
+            )
+        )
+    );
 }
 
 export default function FlipCard({
@@ -57,18 +68,24 @@ export default function FlipCard({
             data-reduced-motion={shouldReduceMotion ? "true" : "false"}
             role="group"
             tabIndex={0}
-            aria-label={`${label}. Focus this card and press Enter or Space to flip it.`}
+            aria-label={label}
+            aria-expanded={isFlipped}
             onClick={handleClick}
             onKeyDown={handleKeyDown}
         >
             <div className="phoenix-flip-card__inner">
-                <div className={`phoenix-flip-card__face phoenix-flip-card__front ${frontClassName}`}>
+                <div
+                    className={`phoenix-flip-card__face phoenix-flip-card__front ${frontClassName}`}
+                    aria-hidden={isFlipped}
+                    inert={isFlipped}
+                >
                     {front}
                 </div>
 
                 <div
                     className={`phoenix-flip-card__face phoenix-flip-card__back ${backClassName}`}
                     aria-hidden={!isFlipped}
+                    inert={!isFlipped}
                 >
                     {back}
                 </div>

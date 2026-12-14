@@ -3,9 +3,12 @@
 ========================================= */
 
 .phoenix-flip-card {
+    position: relative;
+    width: 100%;
     perspective: 1200px;
     outline: none;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .phoenix-flip-card__inner {
@@ -36,11 +39,11 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    overflow: auto;
+    overflow-y: auto;
     border: 1px solid var(--border);
     border-radius: inherit;
     padding: inherit;
-    background: color-mix(in srgb, var(--surface-solid) 78%, transparent);
+    background: color-mix(in srgb, var(--surface-solid) 88%, transparent);
     -webkit-backdrop-filter: blur(18px);
     backdrop-filter: blur(18px);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
@@ -51,17 +54,23 @@
     transform: rotateY(180deg);
 }
 
+/* Keyboard focus */
+
 .phoenix-flip-card:focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 5px;
     border-radius: inherit;
 }
 
+/* Desktop hover */
+
 @media (hover: hover) and (pointer: fine) {
     .phoenix-flip-card:not(.is-flipped):hover .phoenix-flip-card__inner {
         transform: rotateY(180deg);
     }
 }
+
+/* Reduced motion */
 
 .phoenix-flip-card[data-reduced-motion="true"] .phoenix-flip-card__inner {
     transition-duration: 0.01ms;
