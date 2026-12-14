@@ -1,10 +1,20 @@
 /* =========================================
-   PHOENIX — REUSABLE 3D FLIP CARD
+   PHOENIX — EXAMINATION FLIP CARDS
 ========================================= */
+
+/* Card dimensions */
+
+.examination-card>.phoenix-flip-card {
+    flex: 1;
+    min-height: 234px;
+}
 
 .phoenix-flip-card {
     position: relative;
+    display: block;
     width: 100%;
+    height: 100%;
+    min-height: 234px;
     perspective: 1200px;
     outline: none;
     cursor: pointer;
@@ -14,7 +24,8 @@
 .phoenix-flip-card__inner {
     position: relative;
     width: 100%;
-    min-height: inherit;
+    height: 100%;
+    min-height: 234px;
     transform-style: preserve-3d;
     transition: transform 750ms cubic-bezier(0.2, 0.72, 0.2, 1);
 }
@@ -22,7 +33,8 @@
 .phoenix-flip-card__face {
     box-sizing: border-box;
     width: 100%;
-    min-height: inherit;
+    height: 100%;
+    min-height: 234px;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
 }
@@ -38,7 +50,8 @@
     z-index: 2;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
+    height: 100%;
     overflow-y: auto;
     border: 1px solid var(--border);
     border-radius: inherit;
@@ -50,34 +63,157 @@
     transform: rotateY(180deg);
 }
 
-.phoenix-flip-card.is-flipped .phoenix-flip-card__inner {
-    transform: rotateY(180deg);
+/* Front face */
+
+.examination-flip-front {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 234px;
 }
 
-/* Keyboard focus */
-
-.phoenix-flip-card:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 5px;
-    border-radius: inherit;
+.examination-flip-front .exam-tag {
+    align-self: flex-start;
+    margin-bottom: 25px;
 }
 
-/* Desktop hover */
+.examination-flip-front h3 {
+    margin-bottom: 12px;
+}
 
-@media (hover: hover) and (pointer: fine) {
-    .phoenix-flip-card:not(.is-flipped):hover .phoenix-flip-card__inner {
-        transform: rotateY(180deg);
+.examination-flip-front p {
+    min-height: 0;
+}
+
+/* Front face interaction hint */
+
+.flip-card-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-top: 22px;
+
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+
+    opacity: 0.85;
+}
+
+.flip-card-hint svg {
+    width: 15px;
+    height: 15px;
+
+    transition: transform 0.3s ease;
+}
+
+.examination-card:hover .flip-card-hint svg {
+    transform: translateX(4px);
+}
+
+/* Back face */
+
+.examination-flip-back {
+    justify-content: flex-start;
+    gap: 15px;
+
+    padding: 25px !important;
+
+    text-align: left;
+}
+
+.flip-back-eyebrow {
+    color: var(--primary);
+
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.examination-flip-back h3 {
+    margin: 0 !important;
+    font-size: 22px !important;
+}
+
+/* Information sections */
+
+.flip-info-section {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.flip-info-section h4 {
+    margin: 0;
+
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.flip-info-section p {
+    min-height: 0 !important;
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.75;
+}
+
+/* Information lists */
+
+.flip-info-section ul {
+    display: grid;
+    gap: 8px;
+
+    margin: 0;
+    padding-left: 17px;
+
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.flip-info-section li::marker {
+    color: var(--primary);
+}
+
+/* Back button */
+
+.examination-flip-back .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-top: 5px;
+
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 900px) {
+    .examination-card>.phoenix-flip-card {
+        min-height: 234px;
     }
 }
 
-/* Reduced motion */
+@media (max-width: 650px) {
+    .examination-card>.phoenix-flip-card {
+        min-height: 234px;
+    }
 
-.phoenix-flip-card[data-reduced-motion="true"] .phoenix-flip-card__inner {
-    transition-duration: 0.01ms;
-}
+    .examination-flip-back {
+        padding: 20px !important;
+        gap: 13px;
+    }
 
-@media (prefers-reduced-motion: reduce) {
-    .phoenix-flip-card__inner {
-        transition-duration: 0.01ms;
+    .examination-flip-back h3 {
+        font-size: 20px !important;
     }
 }

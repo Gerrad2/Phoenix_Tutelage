@@ -8,6 +8,7 @@ import AnimatedImage from "../components/animated-image";
 import AnimatedPanel from "../components/animated-panel";
 import AnimatedBadge from "../components/animated-badge";
 import AnimatedTooltip from "../components/animated-tooltip";
+import FlipCard from "../components/flip-card";
 
 /* =========================================
    PHOENIX TUTELAGE
@@ -19,25 +20,100 @@ const examinations = [
         number: "01",
         title: "JAMB / UTME",
         description:
-            "Prepare for your university entrance examination with structured practice, past questions and CBT simulations.",
+            "Your gateway to university, polytechnic and college admission in Nigeria.",
         tag: "University Admission",
         href: "/examinations/jamb",
+
+        overview:
+            "The Unified Tertiary Matriculation Examination (UTME) is conducted by the Joint Admissions and Matriculation Board (JAMB). It is used to assess candidates seeking admission into Nigerian tertiary institutions.",
+
+        audience:
+            "Students seeking admission into universities, polytechnics, colleges of education and other participating tertiary institutions.",
+
+        format:
+            "The UTME is computer-based. Candidates take Use of English and three other subjects selected according to their intended course of study. The 2026 examination structure contains 180 multiple-choice questions and lasts two hours.",
+
+        important: [
+            "Use of English is compulsory.",
+            "Your other three subjects must match your intended course.",
+            "Check the official JAMB brochure for course requirements.",
+            "Your admission also depends on the institution's admission requirements.",
+        ],
+
+        phoenixSupport: [
+            "JAMB past-question practice.",
+            "Timed CBT simulations.",
+            "Subject-based learning and revision.",
+            "Performance tracking and progress monitoring.",
+        ],
     },
+
     {
         number: "02",
         title: "POST-UTME",
         description:
-            "Get ready for your university's screening examination with focused practice and relevant study materials.",
+            "Prepare for the screening process used by universities and other tertiary institutions.",
+
         tag: "University Screening",
         href: "/examinations/post-utme",
+
+        overview:
+            "Post-UTME is an institution-led admission screening process used by some tertiary institutions to assess candidates who have applied for admission after taking the JAMB UTME.",
+
+        audience:
+            "Candidates who have taken JAMB UTME and are applying for admission into institutions that conduct Post-UTME or other admission screening exercises.",
+
+        format:
+            "The screening format depends on the institution. It may involve a computer-based test, an examination, online screening, document verification or other assessment methods.",
+
+        important: [
+            "Every institution sets its own screening requirements.",
+            "Eligibility may depend on your JAMB score and chosen course.",
+            "O'Level results and subject requirements are important.",
+            "Always check the institution's official admission portal.",
+            "Pay attention to application deadlines and screening instructions.",
+        ],
+
+        phoenixSupport: [
+            "Institution-focused screening practice.",
+            "Relevant subject revision.",
+            "Timed examination simulations.",
+            "Practice questions and performance tracking.",
+        ],
     },
+
     {
         number: "03",
         title: "WAEC / WASSCE",
         description:
-            "Build confidence across your subjects with practice questions, learning resources and revision tools.",
+            "Build the knowledge and confidence needed for your secondary school certification examination.",
+
         tag: "Secondary Education",
         href: "/examinations/waec",
+
+        overview:
+            "The West African Senior School Certificate Examination (WASSCE) is conducted by the West African Examinations Council (WAEC). It assesses students' knowledge and understanding of subjects studied at the secondary school level.",
+
+        audience:
+            "Secondary school students preparing for their school examinations, as well as eligible private candidates seeking the WASSCE certificate.",
+
+        format:
+            "WASSCE assessments can include written theory papers, objective questions and practical examinations, depending on the subject. The examination arrangements and timetable depend on the candidate category.",
+
+        important: [
+            "Choose subjects relevant to your academic goals.",
+            "English Language and Mathematics are important core subjects.",
+            "Understand the syllabus for every registered subject.",
+            "Prepare for both theory and objective questions where applicable.",
+            "School and private candidates may have different registration arrangements.",
+        ],
+
+        phoenixSupport: [
+            "WAEC past-question practice.",
+            "Subject-by-subject revision.",
+            "Theory and objective question practice.",
+            "Learning resources and progress tracking.",
+        ],
     },
 ];
 
@@ -299,25 +375,83 @@ export default function HomePage() {
                                     className="examination-card"
                                     key={exam.number}
                                 >
-                                    <span className="exam-number">
-                                        {exam.number}
-                                    </span>
+                                    <FlipCard
+                                        label={`${exam.title} examination information`}
+                                        frontClassName="examination-flip-front"
+                                        backClassName="examination-flip-back"
+                                        front={
+                                            <>
+                                                <span className="exam-number">
+                                                    {exam.number}
+                                                </span>
 
-                                    <AnimatedBadge className="exam-tag">
-                                        {exam.tag}
-                                    </AnimatedBadge>
+                                                <AnimatedBadge className="exam-tag">
+                                                    {exam.tag}
+                                                </AnimatedBadge>
 
-                                    <h3>{exam.title}</h3>
+                                                <h3>{exam.title}</h3>
 
-                                    <p>{exam.description}</p>
+                                                <p>{exam.description}</p>
 
-                                    <AnimatedLink
-                                        href={exam.href}
-                                        className="text-link"
-                                    >
-                                        Start Preparing
-                                        <ArrowIcon />
-                                    </AnimatedLink>
+                                                <span className="flip-card-hint">
+                                                    Explore examination details
+                                                    <ArrowIcon />
+                                                </span>
+                                            </>
+                                        }
+                                        back={
+                                            <>
+                                                <span className="flip-back-eyebrow">
+                                                    EXAMINATION GUIDE
+                                                </span>
+
+                                                <h3>{exam.title}</h3>
+
+                                                <div className="flip-info-section">
+                                                    <h4>Overview</h4>
+                                                    <p>{exam.overview}</p>
+                                                </div>
+
+                                                <div className="flip-info-section">
+                                                    <h4>Who Should Take It?</h4>
+                                                    <p>{exam.audience}</p>
+                                                </div>
+
+                                                <div className="flip-info-section">
+                                                    <h4>Examination Format</h4>
+                                                    <p>{exam.format}</p>
+                                                </div>
+
+                                                <div className="flip-info-section">
+                                                    <h4>Important Information</h4>
+
+                                                    <ul>
+                                                        {exam.important.map((item) => (
+                                                            <li key={item}>{item}</li>
+                                                        ))}
+                                                    </ul>
+                                                </div>
+
+                                                <div className="flip-info-section">
+                                                    <h4>How Phoenix Helps</h4>
+
+                                                    <ul>
+                                                        {exam.phoenixSupport.map((item) => (
+                                                            <li key={item}>{item}</li>
+                                                        ))}
+                                                    </ul>
+                                                </div>
+
+                                                <AnimatedLink
+                                                    href={exam.href}
+                                                    className="text-link"
+                                                >
+                                                    Explore Examination
+                                                    <ArrowIcon />
+                                                </AnimatedLink>
+                                            </>
+                                        }
+                                    />
                                 </AnimatedCard>
                             ))}
 
