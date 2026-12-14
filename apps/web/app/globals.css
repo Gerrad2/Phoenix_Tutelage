@@ -409,9 +409,85 @@ img {
 
 .main-nav {
   display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
   align-items: center;
   justify-content: center;
-  gap: 23px;
+  gap: clamp(10px, 1.2vw, 23px);
+  white-space: nowrap;
+}
+
+/* EXAMINATIONS DROPDOWN */
+.nav-dropdown {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.nav-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 0;
+  border: 0;
+  color: var(--text-secondary);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.nav-dropdown-trigger:hover,
+.nav-dropdown-trigger.nav-active {
+  color: var(--accent);
+}
+
+.nav-dropdown-chevron {
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.25s ease;
+}
+
+.nav-dropdown.dropdown-open .nav-dropdown-chevron {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.nav-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 14px);
+  left: -18px;
+  z-index: 1100;
+  min-width: 205px;
+  padding: 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface-solid);
+  box-shadow: var(--card-shadow);
+}
+
+.nav-dropdown.dropdown-open .nav-dropdown-menu {
+  display: grid;
+  gap: 3px;
+}
+
+.nav-dropdown-menu a {
+  display: block;
+  padding: 11px 12px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nav-dropdown-menu a:hover {
+  color: var(--accent);
+  background: var(--primary-soft);
 }
 
 .main-nav a {
@@ -2164,17 +2240,44 @@ img {
     display: flex;
   }
 
-  .main-nav a {
-    padding: 13px 12px;
-
-    border-radius: 9px;
-
-    color: var(--text);
-
-    font-size: 13px;
+  .main-nav {
+    flex: none;
+    white-space: normal;
   }
 
-  .main-nav a:hover {
+  .main-nav a,
+  .nav-dropdown-trigger {
+    width: 100%;
+    padding: 13px 12px;
+    border-radius: 9px;
+    color: var(--text);
+    font-size: 13px;
+    text-align: left;
+  }
+
+  .nav-dropdown-trigger {
+    justify-content: space-between;
+  }
+
+  .nav-dropdown-menu {
+    position: static;
+    min-width: 0;
+    margin: 3px 0 5px 10px;
+    padding: 5px;
+    border: 0;
+    border-left: 1px solid var(--border-strong);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .nav-dropdown-menu a {
+    padding: 11px 12px;
+    font-size: 12px;
+  }
+
+  .main-nav a:hover,
+  .nav-dropdown-trigger:hover {
     background: var(--primary-soft);
   }
 
