@@ -1,15 +1,40 @@
-
 "use client";
 
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
+type Theme = "light" | "dark";
+
 export default function SiteHeader() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-
+    const [theme, setTheme] = useState<Theme>("dark");
     const headerRef = useRef<HTMLElement>(null);
+
+    // Load saved theme
+    useEffect(() => {
+        const savedTheme = localStorage.getItem("phoenix-theme");
+
+        const initialTheme: Theme =
+            savedTheme === "light" || savedTheme === "dark"
+                ? savedTheme
+                : document.documentElement.dataset.theme === "light"
+                    ? "light"
+                    : "dark";
+
+        setTheme(initialTheme);
+        document.documentElement.dataset.theme = initialTheme;
+    }, []);
+
+    // Switch theme
+    const toggleTheme = () => {
+        const newTheme: Theme = theme === "dark" ? "light" : "dark";
+
+        setTheme(newTheme);
+        document.documentElement.dataset.theme = newTheme;
+        localStorage.setItem("phoenix-theme", newTheme);
+    };
 
     // Handle header scroll effect
     useEffect(() => {
@@ -81,6 +106,21 @@ export default function SiteHeader() {
         setIsMenuOpen((previous) => !previous);
     };
 
+    const themeButton = (
+        <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            aria-pressed={theme === "light"}
+            title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+        >
+            <span aria-hidden="true">
+                {theme === "dark" ? "☀" : "☾"}
+            </span>
+        </button>
+    );
+
     return (
         <header
             ref={headerRef}
@@ -88,7 +128,12 @@ export default function SiteHeader() {
         >
             <div className="header-inner">
 
-                <Link href="/" className="header-brand" onClick={closeMenu}>
+                {/* BRAND */}
+                <Link
+                    href="/"
+                    className="header-brand"
+                    onClick={closeMenu}
+                >
                     <span className="header-brand-icon">
                         <Image
                             src="/images/phoenix-logo.png"
@@ -105,37 +150,44 @@ export default function SiteHeader() {
                     </span>
                 </Link>
 
+                {/* MAIN NAVIGATION */}
                 <nav
                     id="phoenix-mobile-navigation"
-                    className={`main-nav ${isMenuOpen ? "mobile-nav-open" : ""
-                        }`}
+                    className={`main-nav ${isMenuOpen ? "mobile-nav-open" : ""}`}
                     aria-label="Main navigation"
                 >
-                    <Link href="/" className="nav-active" onClick={closeMenu}>
+                    <Link
+                        href="/"
+                        className="nav-active"
+                        onClick={closeMenu}
+                    >
                         Home
                     </Link>
 
-                    <Link href="/about" onClick={closeMenu}>
-                        About
-                    </Link>
+                    <a href="#examinations" onClick={closeMenu}>
+                        Examinations
+                    </a>
 
-                    <Link href="/explore" onClick={closeMenu}>
-                        Explore Learning
-                    </Link>
+                    <a href="#cbt-practice" onClick={closeMenu}>
+                        CBT Practice
+                    </a>
 
-                    <Link href="/resources" onClick={closeMenu}>
+                    <a href="#portal-services" onClick={closeMenu}>
                         Resources
-                    </Link>
+                    </a>
 
-                    <Link href="/help" onClick={closeMenu}>
-                        Help & Support
-                    </Link>
+                    <a href="#latest-news" onClick={closeMenu}>
+                        Education News
+                    </a>
 
-                    <Link href="/contact" onClick={closeMenu}>
-                        Contact
-                    </Link>
+                    <a href="#student-tools" onClick={closeMenu}>
+                        Study Tools
+                    </a>
 
+                    {/* MOBILE ACCOUNT ACTIONS */}
                     <div className="mobile-nav-actions">
+                        {themeButton}
+
                         <Link
                             href="/login"
                             className="login-link"
@@ -154,6 +206,7 @@ export default function SiteHeader() {
                     </div>
                 </nav>
 
+                {/* DESKTOP ACTIONS */}
                 <div className="header-actions">
                     <label className="subject-search">
                         <span aria-hidden="true">⌕</span>
@@ -164,6 +217,8 @@ export default function SiteHeader() {
                             aria-label="Search subjects"
                         />
                     </label>
+
+                    {themeButton}
 
                     <Link href="/login" className="login-link">
                         Login
@@ -177,10 +232,10 @@ export default function SiteHeader() {
                     </Link>
                 </div>
 
+                {/* MOBILE MENU BUTTON */}
                 <button
                     type="button"
-                    className={`mobile-menu-toggle ${isMenuOpen ? "menu-open" : ""
-                        }`}
+                    className={`mobile-menu-toggle ${isMenuOpen ? "menu-open" : ""}`}
                     aria-label={
                         isMenuOpen
                             ? "Close navigation menu"
@@ -198,4 +253,6 @@ export default function SiteHeader() {
             </div>
         </header>
     );
+
+
 }

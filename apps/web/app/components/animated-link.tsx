@@ -1,34 +1,44 @@
-
 "use client";
 
 import Link from "next/link";
-import { motion } from "motion/react";
-import type { ComponentProps } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import type { ReactNode } from "react";
 
-type AnimatedLinkProps = ComponentProps<typeof Link>;
+const MotionLink = motion.create(Link);
+
+interface AnimatedLinkProps {
+    href: string;
+    children: ReactNode;
+    className?: string;
+}
 
 export default function AnimatedLink({
+    href,
     children,
-    className,
-    ...props
+    className = "",
 }: AnimatedLinkProps) {
+    const shouldReduceMotion = useReducedMotion();
+
     return (
-        <motion.span
-            className="animated-link-wrapper"
-
-            whileHover={{ y: -2, scale: 1.015 }}
-            whileTap={{ scale: 0.97 }}
+        <MotionLink
+            href={href}
+            className={className}
+            whileHover={
+                shouldReduceMotion
+                    ? undefined
+                    : { x: 3 }
+            }
+            whileTap={
+                shouldReduceMotion
+                    ? undefined
+                    : { scale: 0.98 }
+            }
             transition={{
-                type: "spring",
-                stiffness: 350,
-                damping: 20,
-                mass: 0.6,
+                duration: 0.2,
+                ease: "easeOut",
             }}
-
         >
-            <Link {...props} className={className}>
-                {children}
-            </Link>
-        </motion.span>
+            {children}
+        </MotionLink>
     );
 }

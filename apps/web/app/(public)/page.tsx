@@ -1,431 +1,1122 @@
-
 import Image from "next/image";
-import Link from "next/link";
 import PhoenixAnimations from "../components/phoenix-animations";
-import { motion } from "motion/react";
+
 import AnimatedFeatureIcon from "../components/animated-feature-icon";
-import AnimatedLink from "../components/animated-link";
 import AnimatedCard from "../components/animated-card";
+import AnimatedLink from "../components/animated-link";
+import AnimatedImage from "../components/animated-image";
+import AnimatedPanel from "../components/animated-panel";
+import AnimatedBadge from "../components/animated-badge";
+import AnimatedTooltip from "../components/animated-tooltip";
 
+/* =========================================
+   PHOENIX TUTELAGE
+   COMPLETE PUBLIC HOMEPAGE
+========================================= */
 
-const features = [
-    {
-        icon: "learning",
-        title: "Smart Learning",
-        description: "Learn at your own pace",
-    },
-    {
-        icon: "practice",
-        title: "Practice Tests",
-        description: "Build exam confidence",
-    },
-    {
-        icon: "pheo",
-        title: "Ask Pheo AI",
-        description: "Get help when you need it",
-    },
-    {
-        icon: "progress",
-        title: "Track Progress",
-        description: "See how far you've come",
-    },
-    {
-        icon: "community",
-        title: "Active Community",
-        description: "Learn and grow together",
-    },
-];
-
-const steps = [
+const examinations = [
     {
         number: "01",
-        title: "Create Your Account",
-        description: "Join Phoenix and set up your learning profile.",
+        title: "JAMB / UTME",
+        description:
+            "Prepare for your university entrance examination with structured practice, past questions and CBT simulations.",
+        tag: "University Admission",
+        href: "/signup",
     },
     {
         number: "02",
-        title: "Choose Your Path",
-        description: "Select your examination and subjects.",
+        title: "POST-UTME",
+        description:
+            "Get ready for your university's screening examination with focused practice and relevant study materials.",
+        tag: "University Screening",
+        href: "/signup",
     },
     {
         number: "03",
-        title: "Learn and Practise",
-        description: "Study lessons and test your understanding.",
+        title: "WAEC / WASSCE",
+        description:
+            "Build confidence across your subjects with practice questions, learning resources and revision tools.",
+        tag: "Secondary Education",
+        href: "/signup",
+    },
+];
+
+const learningServices = [
+    {
+        number: "01",
+        title: "Past Questions",
+        description:
+            "Practise with examination-style questions and strengthen your understanding of important topics.",
+        icon: "📚",
+        href: "#past-questions",
+    },
+    {
+        number: "02",
+        title: "Video Lessons",
+        description:
+            "Make difficult topics easier to understand through guided lessons and visual explanations.",
+        icon: "▶",
+        href: "#video-lessons",
+    },
+    {
+        number: "03",
+        title: "Study Resources",
+        description:
+            "Access useful learning materials to support your preparation and revision.",
+        icon: "📖",
+        href: "#study-resources",
     },
     {
         number: "04",
-        title: "Track Your Progress",
-        description: "Improve your performance as you prepare.",
+        title: "CBT Practice",
+        description:
+            "Experience computer-based examination practice and become more familiar with the exam format.",
+        icon: "💻",
+        href: "#cbt-practice",
+    },
+];
+
+const studentTools = [
+    {
+        title: "Daily Challenge",
+        description:
+            "Test your knowledge with fresh daily questions and keep your learning active.",
+        icon: "⚡",
+    },
+    {
+        title: "Study Timer",
+        description:
+            "Organise your study sessions and make room for productive breaks.",
+        icon: "⏱",
+    },
+    {
+        title: "Study Planner",
+        description:
+            "Keep your subjects, learning goals and study activities organised.",
+        icon: "🗓",
+    },
+    {
+        title: "Ask Pheo AI",
+        description:
+            "Get learning support and help understanding challenging academic topics.",
+        icon: "✦",
     },
 ];
 
 const benefits = [
     {
-        icon: "◈",
-        title: "Structured Learning",
-        description: "Organised learning resources for your examination.",
+        number: "01",
+        title: "Learn with direction",
+        description:
+            "Follow a more organised learning experience built around your examination goals.",
     },
     {
-        icon: "✦",
-        title: "Exam-focused Practice",
-        description: "Practise with questions designed around your exams.",
+        number: "02",
+        title: "Practise with purpose",
+        description:
+            "Improve your understanding through regular questions and examination practice.",
     },
     {
-        icon: "↗",
-        title: "Performance Tracking",
-        description: "Understand your progress and areas to improve.",
+        number: "03",
+        title: "Track your progress",
+        description:
+            "Build awareness of your learning activities and identify areas that need more attention.",
     },
     {
-        icon: "◎",
-        title: "Student Community",
-        description: "Connect, share ideas and learn with others.",
+        number: "04",
+        title: "Grow together",
+        description:
+            "Connect with a learning community and make your academic journey more engaging.",
     },
 ];
 
+const faqs = [
+    {
+        question: "What is Phoenix Tutelage?",
+        answer:
+            "Phoenix Tutelage is an educational platform designed to support students preparing for examinations such as JAMB, Post-UTME and WAEC. It brings learning resources, practice questions and study tools together in one place.",
+    },
+    {
+        question: "Who can use Phoenix?",
+        answer:
+            "Phoenix is designed for students preparing for major secondary-school and university entrance examinations, including JAMB, Post-UTME and WAEC.",
+    },
+    {
+        question: "Can I practise examination questions?",
+        answer:
+            "Yes. Phoenix is being developed to provide examination practice and CBT-style learning experiences that help students prepare.",
+    },
+    {
+        question: "Does Phoenix provide video lessons?",
+        answer:
+            "The platform includes a dedicated learning area for video lessons and other educational resources.",
+    },
+    {
+        question: "How do I get started?",
+        answer:
+            "Create an account using the Sign Up button. Once registration is complete, you can access the student learning environment.",
+    },
+    {
+        question: "How can I contact the Phoenix team?",
+        answer:
+            "You can use the Contact Us section on this page to find the appropriate enquiry category and get in touch when the contact channels are available.",
+    },
+];
 
-function FeatureIcon({ name }: { name: string }) {
-    const common = {
-        width: 25,
-        height: 25,
-        viewBox: "0 0 24 24",
-        fill: "none",
-        stroke: "currentColor",
-        strokeWidth: 1.8,
-        strokeLinecap: "round" as const,
-        strokeLinejoin: "round" as const,
-    };
+function SectionHeading({
+    eyebrow,
+    title,
+    description,
+    centered = false,
+}: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    centered?: boolean;
+}) {
+    return (
+        <div className={`section-heading ${centered ? "section-heading-centered" : ""}`}>
+            <span className="section-eyebrow">{eyebrow}</span>
 
-    switch (name) {
-        case "learning":
-            return (
-                <svg {...common}>
-                    <path d="M12 2L14.5 9.5 22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z" />
-                    <path d="M19 2v4M17 4h4" />
-                </svg>
-            );
+            <h2>{title}</h2>
 
-        case "practice":
-            return (
-                <svg {...common}>
-                    <rect x="4" y="3" width="16" height="18" rx="3" />
-                    <path d="M8 8h8M8 12h3" />
-                    <path d="m12 16 2 2 4-4" />
-                </svg>
-            );
-
-        case "pheo":
-            return (
-                <svg {...common}>
-                    <rect x="4" y="7" width="16" height="13" rx="4" />
-                    <path d="M12 3v4M9 3h6" />
-                    <circle cx="9" cy="12" r="1" />
-                    <circle cx="15" cy="12" r="1" />
-                    <path d="M9 16h6M2 11v5M22 11v5" />
-                </svg>
-            );
-
-        case "progress":
-            return (
-                <svg {...common}>
-                    <path d="M3 3v18h18" />
-                    <path d="m7 14 4-4 3 3 6-7" />
-                    <path d="M15 6h5v5" />
-                </svg>
-            );
-
-        case "community":
-            return (
-                <svg {...common}>
-                    <circle cx="9" cy="8" r="3" />
-                    <path d="M3 20v-2a6 6 0 0 1 12 0v2" />
-                    <path d="M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 4v2" />
-                </svg>
-            );
-
-        default:
-            return null;
-    }
+            <p>{description}</p>
+        </div>
+    );
 }
 
+function ArrowIcon() {
+    return (
+        <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+        >
+            <path
+                d="M5 12H19M12 5L19 12L12 19"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            />
+        </svg>
+    );
+}
 
 export default function HomePage() {
     return (
-        <main className="homepage">
+        <>
             <PhoenixAnimations />
-            {/* HERO SECTION */}
-            <section className="hero-section">
-                <div className="hero-background-glow" />
-                <div className="hero-particles" aria-hidden="true" />
 
-                <div className="hero-container">
-                    <div className="hero-content">
-                        <span className="hero-eyebrow">
-                            ARENA FOR BUILDING ACADEMIC WARLORDS
-                        </span>
+            <main id="home" className="phoenix-homepage">
 
-                        <h1>
-                            Prepare.
-                            <br />
-                            Practise.
-                            <br />
-                            <span>Excel.</span>
-                        </h1>
+                {/* HERO SECTION */}
 
-                        <p className="hero-description">
-                            Your complete learning partner for JAMB, WAEC and beyond.
-                            Learn, practise, track your progress and achieve your
-                            academic goals with Phoenix.
-                        </p>
+                <section className="hero-section">
+                    <div className="hero-background-glow" />
 
-                        <div className="hero-actions">
-                            <AnimatedLink href="/signup" className="hero-primary-button">
-                                Get Started <span>→</span>
+                    <div className="hero-container">
+
+                        <div className="hero-content">
+
+                            <span className="hero-eyebrow">
+                                THE FUTURE OF SMARTER LEARNING
+                            </span>
+
+                            <h1>
+                                Your Academic
+                                <span> Journey Starts </span>
+                                Here.
+                            </h1>
+
+                            <p className="hero-description">
+                                One platform. Countless opportunities.
+                                Prepare for your examinations, strengthen
+                                your knowledge and take control of your
+                                academic journey with Phoenix Tutelage.
+                            </p>
+
+                            <div className="hero-actions">
+                                <AnimatedLink href="/signup" className="primary-button">
+                                    Get Started
+                                    <ArrowIcon />
+                                </AnimatedLink>
+
+                                <AnimatedLink
+                                    href="#examinations"
+                                    className="secondary-button"
+                                >
+                                    Explore Learning
+                                </AnimatedLink>
+                            </div>
+
+                            <div className="hero-trust">
+                                <span>JAMB / UTME</span>
+                                <span>POST-UTME</span>
+                                <span>WAEC / WASSCE</span>
+                            </div>
+
+                        </div>
+
+                        <div className="hero-artwork">
+                            <AnimatedImage className="hero-image-wrapper">
+                                <Image
+                                    src="/images/phoenix-hero.png"
+                                    alt="Phoenix Tutelage learning experience"
+                                    width={700}
+                                    height={650}
+                                    priority
+                                    className="hero-image"
+                                />
+                            </AnimatedImage>
+                        </div>
+
+                    </div>
+                </section>
+
+                {/* EXAMINATION CENTRE */}
+
+                <section
+                    id="examinations"
+                    className="examination-section"
+                    data-phoenix-reveal
+                >
+                    <div className="section-container">
+
+                        <SectionHeading
+                            eyebrow="YOUR EXAMINATION CENTRE"
+                            title="Prepare for What Comes Next."
+                            description="Find the learning support you need for your next academic milestone."
+                            centered
+                        />
+
+                        <div className="examination-grid">
+
+                            {examinations.map((exam) => (
+                                <AnimatedCard
+                                    className="examination-card"
+                                    key={exam.number}
+                                >
+                                    <span className="exam-number">
+                                        {exam.number}
+                                    </span>
+
+                                    <AnimatedBadge className="exam-tag">
+                                        {exam.tag}
+                                    </AnimatedBadge>
+
+                                    <h3>{exam.title}</h3>
+
+                                    <p>{exam.description}</p>
+
+                                    <AnimatedLink
+                                        href={exam.href}
+                                        className="text-link"
+                                    >
+                                        Start Preparing
+                                        <ArrowIcon />
+                                    </AnimatedLink>
+                                </AnimatedCard>
+                            ))}
+
+                        </div>
+                    </div>
+                </section>
+
+                {/* CBT PRACTICE */}
+
+                <section
+                    id="cbt-practice"
+                    className="cbt-section"
+                    data-phoenix-reveal
+                >
+                    <div className="section-container cbt-container">
+
+                        <div className="cbt-content">
+
+                            <span className="section-eyebrow">
+                                EXAMINATION SIMULATION
+                            </span>
+
+                            <h2>
+                                Practice Today.
+                                <span> Prepare for Tomorrow.</span>
+                            </h2>
+
+                            <p>
+                                Get familiar with computer-based examinations
+                                through structured practice. Improve your
+                                confidence, understand question formats and
+                                prepare with purpose.
+                            </p>
+
+                            <ul className="cbt-benefits">
+                                <li>Examination-style practice</li>
+                                <li>Timed practice sessions</li>
+                                <li>Review and improve your understanding</li>
+                            </ul>
+
+                            <AnimatedLink href="/signup" className="primary-button">
+                                Explore CBT Practice
+                                <ArrowIcon />
                             </AnimatedLink>
 
-                            <a
-                                href="#exam-paths"
-                                className="hero-secondary-button"
-                            >
-                                Explore Learning
-                            </a>
                         </div>
 
-                        <div className="hero-trust">
-                            <span className="trust-indicator" />
-                            A smarter way to prepare for your examinations
+                        <div className="cbt-visual">
+                            <AnimatedPanel className="cbt-preview-card">
+
+                                <div className="cbt-preview-header">
+                                    <span>PHOENIX CBT</span>
+
+                                    <AnimatedBadge className="cbt-status">
+                                        PRACTICE MODE
+                                    </AnimatedBadge>
+                                </div>
+
+                                <div className="cbt-preview-body">
+                                    <span className="cbt-question-label">
+                                        SAMPLE QUESTION
+                                    </span>
+
+                                    <h3>
+                                        Test your understanding and build
+                                        confidence through practice.
+                                    </h3>
+
+                                    <div className="cbt-option">
+                                        <span>A</span>
+                                        Select an answer
+                                    </div>
+
+                                    <div className="cbt-option">
+                                        <span>B</span>
+                                        Select an answer
+                                    </div>
+
+                                    <div className="cbt-option">
+                                        <span>C</span>
+                                        Select an answer
+                                    </div>
+
+                                    <div className="cbt-option">
+                                        <span>D</span>
+                                        Select an answer
+                                    </div>
+                                </div>
+
+                                <div className="cbt-preview-footer">
+                                    <span>Practice at your pace</span>
+                                    <span>PHOENIX</span>
+                                </div>
+
+                            </AnimatedPanel>
                         </div>
+
                     </div>
+                </section>
 
+                {/* LEARNING SERVICES */}
 
-                    <div className="hero-artwork">
-                        <Image
-                            src="/images/phoenix-hero.png"
-                            alt="Graduation cap and books representing academic achievement"
-                            fill
-                            priority
-                            sizes="(max-width: 760px) 100vw, 50vw"
-                            className="hero-image"
+                <section
+                    id="learning-services"
+                    className="learning-services-section"
+                    data-phoenix-reveal
+                >
+                    <div className="section-container">
+
+                        <SectionHeading
+                            eyebrow="LEARNING SERVICES"
+                            title="Everything You Need to Learn Better."
+                            description="Explore the learning services designed to support your academic preparation."
+                            centered
                         />
+
+                        <div className="learning-services-grid">
+
+                            {learningServices.map((service) => (
+                                <AnimatedCard
+                                    className="learning-service-card"
+                                    key={service.number}
+                                >
+                                    <span className="service-number">
+                                        {service.number}
+                                    </span>
+
+                                    <AnimatedFeatureIcon>
+                                        <span className="service-icon">
+                                            {service.icon}
+                                        </span>
+                                    </AnimatedFeatureIcon>
+
+                                    <h3>{service.title}</h3>
+
+                                    <p>{service.description}</p>
+
+                                    <AnimatedLink
+                                        href={service.href}
+                                        className="text-link"
+                                    >
+                                        Explore Service
+                                        <ArrowIcon />
+                                    </AnimatedLink>
+                                </AnimatedCard>
+                            ))}
+
+                        </div>
                     </div>
+                </section>
 
-                </div>
+                {/* PAST QUESTIONS */}
 
-                {/* FEATURE STRIP */}
-                <div className="feature-strip">
-                    {features.map((feature) => (
-                        <AnimatedCard className="feature-item" key={feature.title}>
+                <section
+                    id="past-questions"
+                    className="past-questions-section"
+                    data-phoenix-reveal
+                >
+                    <div className="section-container split-section">
+
+                        <div className="split-content">
+
+                            <span className="section-eyebrow">
+                                PRACTISE WITH PURPOSE
+                            </span>
+
+                            <h2>
+                                Every Question Is
+                                <span> an Opportunity to Improve.</span>
+                            </h2>
+
+                            <p>
+                                Strengthen your understanding with examination
+                                practice. Work through questions, learn from
+                                your mistakes and identify topics that need
+                                more attention.
+                            </p>
+
+                            <AnimatedLink href="/signup" className="primary-button">
+                                Explore Past Questions
+                                <ArrowIcon />
+                            </AnimatedLink>
+
+                        </div>
+
+                        <div className="split-visual past-questions-visual">
+                            <AnimatedPanel className="resource-preview">
+                                <AnimatedFeatureIcon>
+                                    <span className="resource-icon">📚</span>
+                                </AnimatedFeatureIcon>
+
+                                <span className="resource-label">
+                                    YOUR LEARNING LIBRARY
+                                </span>
+
+                                <h3>Practise. Review. Improve.</h3>
+
+                                <p>
+                                    Make every practice session count.
+                                </p>
+                            </AnimatedPanel>
+                        </div>
+
+                    </div>
+                </section>
+
+                {/* VIDEO LESSONS */}
+
+                <section
+                    id="video-lessons"
+                    className="video-lessons-section"
+                    data-phoenix-reveal
+                >
+                    <div className="section-container split-section reverse">
+
+                        <div className="split-visual video-lessons-visual">
+                            <AnimatedPanel className="video-preview">
+                                <div className="video-play-button">
+                                    ▶
+                                </div>
+
+                                <span>LEARN AT YOUR PACE</span>
+                            </AnimatedPanel>
+                        </div>
+
+                        <div className="split-content">
+
+                            <span className="section-eyebrow">
+                                VISUAL LEARNING
+                            </span>
+
+                            <h2>
+                                Understand More.
+                                <span> Learn with Clarity.</span>
+                            </h2>
+
+                            <p>
+                                Explore a learning experience that brings
+                                explanations and visual lessons together
+                                to help make challenging topics easier
+                                to understand.
+                            </p>
+
+                            <AnimatedLink href="/signup" className="primary-button">
+                                Explore Video Lessons
+                                <ArrowIcon />
+                            </AnimatedLink>
+
+                        </div>
+
+                    </div>
+                </section>
+
+                {/* STUDY RESOURCES */}
+
+                <section
+                    id="study-resources"
+                    className="study-resources-section"
+                    data-phoenix-reveal
+                >
+                    <div className="section-container">
+
+                        <SectionHeading
+                            eyebrow="YOUR LEARNING LIBRARY"
+                            title="Resources That Support Your Growth."
+                            description="Keep useful learning materials within reach as you work towards your academic goals."
+                            centered
+                        />
+
+                        <AnimatedPanel className="resources-content">
 
                             <AnimatedFeatureIcon>
-                                <FeatureIcon name={feature.icon} />
+                                <div className="resources-icon">
+                                    📖
+                                </div>
                             </AnimatedFeatureIcon>
 
-
                             <div>
-                                <h3>{feature.title}</h3>
-                                <p>{feature.description}</p>
+                                <h3>Your next learning resource starts here.</h3>
+
+                                <p>
+                                    Discover educational materials and
+                                    revision support designed to complement
+                                    your preparation.
+                                </p>
                             </div>
-                        </AnimatedCard>
-                    ))}
-                </div>
-            </section>
 
-            {/* EXAMINATION PATHS */}
+                            <AnimatedLink href="/signup" className="primary-button">
+                                Explore Resources
+                                <ArrowIcon />
+                            </AnimatedLink>
 
-            <section
-                id="exam-paths"
-                className="exam-section"
-                data-phoenix-reveal
-            >
-                <div className="section-heading">
-                    <span className="section-eyebrow" data-phoenix-reveal-child>
-                        YOUR LEARNING JOURNEY
-                    </span>
-                    <h2 data-phoenix-reveal-child>
-                        Choose Your Examination Path
-                    </h2>
-                    <p data-phoenix-reveal-child>
-                        Start preparing with a learning experience built around
-                        your examination goals.
-                    </p>
-                </div>
+                        </AnimatedPanel>
 
-                <div className="exam-grid">
-                    <AnimatedCard
-                        className="exam-card jamb-card"
-                        data-phoenix-reveal-child
-                    >
-                        <div className="exam-card-mark">JAMB</div>
+                    </div>
+                </section>
 
-                        <div className="exam-card-content">
-                            <span className="exam-label">UNIVERSITY ENTRANCE</span>
-                            <h3>JAMB / UTME</h3>
+                {/* LATEST EDUCATION NEWS */}
+
+                <section
+                    id="latest-news"
+                    className="latest-news-section"
+                    data-phoenix-reveal
+                >
+                    <div className="section-container">
+
+                        <SectionHeading
+                            eyebrow="STAY INFORMED"
+                            title="Latest Education Updates."
+                            description="Stay connected with important educational announcements and updates."
+                            centered
+                        />
+
+                        <AnimatedPanel className="news-placeholder">
+
+                            <AnimatedFeatureIcon>
+                                <span className="news-icon">✦</span>
+                            </AnimatedFeatureIcon>
+
+                            <h3>Education updates will appear here.</h3>
+
                             <p>
-                                Prepare for your university entrance examination
-                                with focused lessons, practice questions and
-                                performance tracking.
+                                This space is reserved for relevant
+                                examination announcements, admission
+                                information and educational news.
                             </p>
 
-                            <AnimatedLink href="/signup" className="exam-link">
-                                Get Started with JAMB <span>→</span>
-                            </AnimatedLink>
+                        </AnimatedPanel>
+
+                    </div>
+                </section>
+
+                {/* STUDENT TOOLS */}
+
+                <section
+                    id="student-tools"
+                    className="student-tools-section"
+                    data-phoenix-reveal
+                >
+                    <div className="section-container">
+
+                        <SectionHeading
+                            eyebrow="YOUR STUDY COMPANION"
+                            title="Tools to Make Learning Work Better."
+                            description="Bring structure, consistency and a little more excitement into your learning routine."
+                            centered
+                        />
+
+                        <div className="student-tools-grid">
+
+                            {studentTools.map((tool) => (
+                                <AnimatedCard
+                                    className="student-tool-card"
+                                    key={tool.title}
+                                >
+                                    <AnimatedFeatureIcon>
+                                        <div className="tool-icon">
+                                            {tool.title === "Ask Pheo AI" ? (
+                                                <AnimatedTooltip content="Your AI learning assistant">
+                                                    {tool.icon}
+                                                </AnimatedTooltip>
+                                            ) : (
+                                                tool.icon
+                                            )}
+                                        </div>
+                                    </AnimatedFeatureIcon>
+
+                                    <h3>{tool.title}</h3>
+
+                                    <p>{tool.description}</p>
+
+                                    <AnimatedLink
+                                        href="/signup"
+                                        className="text-link"
+                                    >
+                                        Get Started
+                                        <ArrowIcon />
+                                    </AnimatedLink>
+                                </AnimatedCard>
+                            ))}
+
                         </div>
-                    </AnimatedCard>
 
-                    <AnimatedCard
-                        className="exam-card waec-card"
-                        data-phoenix-reveal-child
-                    >
-                        <div className="exam-card-mark">WAEC</div>
+                    </div>
+                </section>
 
-                        <div className="exam-card-content">
-                            <span className="exam-label">SECONDARY SCHOOL</span>
-                            <h3>WAEC / WASSCE</h3>
+                {/* COMMUNITY */}
+
+                <section
+                    id="community"
+                    className="community-section"
+                    data-phoenix-reveal
+                >
+                    <div className="section-container community-container">
+
+                        <div className="community-content">
+
+                            <span className="section-eyebrow">
+                                LEARN TOGETHER
+                            </span>
+
+                            <h2>
+                                Great Minds
+                                <span> Grow Together.</span>
+                            </h2>
+
                             <p>
-                                Strengthen your understanding of important subjects
-                                and prepare confidently for your examinations.
+                                Learning does not have to be a lonely
+                                journey. Phoenix is building a space where
+                                students can connect, share ideas and
+                                encourage one another to keep improving.
                             </p>
 
-                            <AnimatedLink href="/signup" className="exam-link">
-                                Get Started with WAEC <span>→</span>
+                            <AnimatedLink href="/signup" className="primary-button">
+                                Join the Community
+                                <ArrowIcon />
                             </AnimatedLink>
+
                         </div>
-                    </AnimatedCard>
-                </div>
-            </section>
 
+                        <AnimatedPanel className="community-visual">
+                            <div className="community-symbol">✦</div>
+                            <span>CONNECT</span>
+                            <span>LEARN</span>
+                            <span>GROW</span>
+                        </AnimatedPanel>
 
-            {/* HOW IT WORKS */}
-            <section className="how-section" data-phoenix-reveal>
+                    </div>
+                </section>
 
-                <div className="section-heading">
-                    <span className="section-eyebrow" data-phoenix-reveal-child>
-                        YOUR JOURNEY STARTS HERE
-                    </span>
+                {/* ABOUT PHOENIX */}
 
-                    <h2 data-phoenix-reveal-child>How Phoenix Works</h2>
+                <section
+                    id="about"
+                    className="about-section"
+                    data-phoenix-reveal
+                >
+                    <div className="section-container">
 
-                    <p data-phoenix-reveal-child>
-                        Everything you need to move from preparation to progress.
-                    </p>
-                </div>
+                        <SectionHeading
+                            eyebrow="ABOUT PHOENIX"
+                            title="More Than an Education Platform."
+                            description="Phoenix Tutelage is built around a simple belief: every student deserves the opportunity and support to reach their academic potential."
+                            centered
+                        />
 
+                        <div className="about-intro">
+                            <p>
+                                We are creating a connected learning
+                                environment that brings examination
+                                preparation, educational resources,
+                                practice and student support together.
+                                Our goal is to make learning more organised,
+                                accessible and engaging.
+                            </p>
+                        </div>
 
+                        <div className="about-values-grid">
 
-                <div className="steps-grid">
-                    {steps.map((step) => (
-                        <AnimatedCard
-                            className="step-card"
-                            key={step.number}
-                            data-phoenix-reveal-child
-                        >
-                            <span className="step-number">{step.number}</span>
-                            <div className="step-line" />
-                            <h3>{step.title}</h3>
-                            <p>{step.description}</p>
-                        </AnimatedCard>
-                    ))}
-                </div>
-            </section>
+                            <AnimatedCard className="about-value-card">
+                                <span className="value-label">OUR MISSION</span>
 
-            {/* WHY PHOENIX */}
+                                <h3>Make Learning More Empowering.</h3>
 
-            {/* WHY PHOENIX */}
-            <section className="benefits-section" data-phoenix-reveal>
-                <div className="section-heading">
-                    <span className="section-eyebrow" data-phoenix-reveal-child>
-                        THE PHOENIX DIFFERENCE
-                    </span>
+                                <p>
+                                    To provide students with accessible
+                                    learning tools, useful resources and
+                                    supportive experiences that help them
+                                    pursue their academic goals.
+                                </p>
+                            </AnimatedCard>
 
-                    <h2 data-phoenix-reveal-child>
-                        More Than Just Exam Practice
-                    </h2>
+                            <AnimatedCard className="about-value-card">
+                                <span className="value-label">OUR VISION</span>
 
-                    <p data-phoenix-reveal-child>
-                        A connected learning environment designed to support
-                        your entire academic preparation journey.
-                    </p>
-                </div>
+                                <h3>Build a Smarter Learning Future.</h3>
 
-                <div className="benefits-grid">
-                    {benefits.map((benefit) => (
-                        <AnimatedCard
-                            className="benefit-card"
-                            key={benefit.title}
-                            data-phoenix-reveal-child
-                        >
-                            <span className="benefit-icon">{benefit.icon}</span>
-                            <h3>{benefit.title}</h3>
-                            <p>{benefit.description}</p>
-                        </AnimatedCard>
-                    ))}
-                </div>
-            </section>
+                                <p>
+                                    To become a trusted educational
+                                    ecosystem where students can learn,
+                                    practise, connect and grow with confidence.
+                                </p>
+                            </AnimatedCard>
 
+                        </div>
 
-            {/* FINAL CALL TO ACTION */}
+                        <div className="benefits-grid">
 
-            {/* FINAL CALL TO ACTION */}
-            <section className="final-cta" data-phoenix-reveal>
-                <div>
-                    <span
-                        className="section-eyebrow"
-                        data-phoenix-reveal-child
-                    >
-                        YOUR NEXT CHAPTER STARTS HERE
-                    </span>
+                            {benefits.map((benefit) => (
+                                <AnimatedCard
+                                    className="benefit-card"
+                                    key={benefit.number}
+                                >
+                                    <span>{benefit.number}</span>
 
-                    <h2 data-phoenix-reveal-child>
-                        Ready to Take Your Learning Further?
-                    </h2>
+                                    <h3>{benefit.title}</h3>
 
-                    <p data-phoenix-reveal-child>
-                        Join Phoenix Tutelage and take control of your
-                        examination preparation.
-                    </p>
-                </div>
+                                    <p>{benefit.description}</p>
+                                </AnimatedCard>
+                            ))}
 
-                <div data-phoenix-reveal-child>
-                    <AnimatedLink href="/signup" className="hero-primary-button">
-                        Join Phoenix <span>→</span>
-                    </AnimatedLink>
-                </div>
-            </section>
+                        </div>
 
+                    </div>
+                </section>
 
-            {/* FOOTER */}
-            <footer className="site-footer">
-                <div className="footer-brand">
-                    <strong>PHOENIX</strong>
-                    <span>Tutelage</span>
-                    <p>Arena for Building Academic Warlords.</p>
-                </div>
+                {/* CONTACT US */}
 
-                <div className="footer-links">
-                    <div>
-                        <h3>Explore</h3>
-                        <Link href="/about">About Phoenix</Link>
-                        <Link href="/explore">Learning</Link>
-                        <Link href="/resources">Resources</Link>
+                <section
+                    id="contact"
+                    className="contact-section"
+                    data-phoenix-reveal
+                >
+                    <div className="section-container">
+
+                        <SectionHeading
+                            eyebrow="CONTACT PHOENIX"
+                            title="We Would Like to Hear From You."
+                            description="Whether you have a question, need assistance or want to explore working with Phoenix, this is the place to start."
+                            centered
+                        />
+
+                        <div className="contact-grid">
+
+                            <AnimatedCard className="contact-card">
+                                <AnimatedFeatureIcon>
+                                    <span className="contact-card-icon">✉</span>
+                                </AnimatedFeatureIcon>
+
+                                <h3>General Enquiries</h3>
+
+                                <p>
+                                    Questions about Phoenix and what the
+                                    platform offers.
+                                </p>
+
+                                <span className="contact-card-label">
+                                    GENERAL SUPPORT
+                                </span>
+                            </AnimatedCard>
+
+                            <AnimatedCard className="contact-card">
+                                <AnimatedFeatureIcon>
+                                    <span className="contact-card-icon">⚙</span>
+                                </AnimatedFeatureIcon>
+
+                                <h3>Technical Support</h3>
+
+                                <p>
+                                    Assistance with account access and
+                                    platform-related difficulties.
+                                </p>
+
+                                <span className="contact-card-label">
+                                    TECHNICAL HELP
+                                </span>
+                            </AnimatedCard>
+
+                            <AnimatedCard className="contact-card">
+                                <AnimatedFeatureIcon>
+                                    <span className="contact-card-icon">✦</span>
+                                </AnimatedFeatureIcon>
+
+                                <h3>Partnership Enquiries</h3>
+
+                                <p>
+                                    Interested in collaborating with
+                                    Phoenix? We welcome meaningful
+                                    opportunities.
+                                </p>
+
+                                <AnimatedLink
+                                    href="#partnerships"
+                                    className="text-link"
+                                >
+                                    Explore Partnerships
+                                    <ArrowIcon />
+                                </AnimatedLink>
+                            </AnimatedCard>
+
+                        </div>
+
+                    </div>
+                </section>
+
+                {/* HELP CENTRE */}
+
+                <section
+                    id="help-centre"
+                    className="help-centre-section"
+                    data-phoenix-reveal
+                >
+                    <div className="section-container help-container">
+
+                        <div className="help-intro">
+
+                            <span className="section-eyebrow">
+                                HELP CENTRE
+                            </span>
+
+                            <h2>
+                                Got Questions?
+                                <span> Find Your Answers.</span>
+                            </h2>
+
+                            <p>
+                                Here are answers to some common questions
+                                about Phoenix Tutelage.
+                            </p>
+
+                            <AnimatedLink href="/signup" className="text-link">
+                                Get Started
+                                <ArrowIcon />
+                            </AnimatedLink>
+
+                        </div>
+
+                        <div className="faq-list">
+
+                            {faqs.map((faq, index) => (
+                                <details
+                                    className="faq-item"
+                                    key={faq.question}
+                                    open={index === 0}
+                                >
+                                    <summary>
+                                        {faq.question}
+
+                                        <span className="faq-toggle">
+                                            +
+                                        </span>
+                                    </summary>
+
+                                    <p>{faq.answer}</p>
+                                </details>
+                            ))}
+
+                        </div>
+
+                    </div>
+                </section>
+
+                {/* PARTNERSHIPS */}
+
+                <section
+                    id="partnerships"
+                    className="partnerships-section"
+                    data-phoenix-reveal
+                >
+                    <AnimatedPanel className="section-container partnerships-container">
+
+                        <div>
+                            <span className="section-eyebrow">
+                                GROW WITH PHOENIX
+                            </span>
+
+                            <h2>
+                                Let's Build
+                                <span> Something Meaningful.</span>
+                            </h2>
+
+                            <p>
+                                We believe in the power of collaboration.
+                                Phoenix welcomes opportunities to work
+                                with educational organisations, institutions
+                                and individuals who share a passion for
+                                improving learning.
+                            </p>
+                        </div>
+
+                        <AnimatedLink href="#contact" className="primary-button">
+                            Discuss a Partnership
+                            <ArrowIcon />
+                        </AnimatedLink>
+
+                    </AnimatedPanel>
+                </section>
+
+                {/* FINAL CALL TO ACTION */}
+
+                <section
+                    className="final-cta-section"
+                    data-phoenix-reveal
+                >
+                    <div className="section-container final-cta-content">
+
+                        <span className="section-eyebrow">
+                            YOUR JOURNEY BEGINS NOW
+                        </span>
+
+                        <h2>
+                            Your Potential Has
+                            <span> No Limits.</span>
+                        </h2>
+
+                        <p>
+                            Take the next step towards a smarter,
+                            more organised and more confident
+                            academic journey.
+                        </p>
+
+                        <AnimatedLink href="/signup" className="primary-button">
+                            Join Phoenix Today
+                            <ArrowIcon />
+                        </AnimatedLink>
+
+                        <span className="final-cta-motto">
+                            Arena for Building Academic Warlords.
+                        </span>
+
+                    </div>
+                </section>
+
+                {/* FOOTER */}
+
+                <footer className="site-footer">
+
+                    <div className="section-container">
+
+                        <div className="footer-main">
+
+                            <div className="footer-brand">
+
+                                <AnimatedLink href="/" className="footer-logo">
+                                    <Image
+                                        src="/images/phoenix-logo.png"
+                                        alt="Phoenix Tutelage"
+                                        width={170}
+                                        height={55}
+                                    />
+                                </AnimatedLink>
+
+                                <p>
+                                    Empowering students to learn,
+                                    practise and grow through a
+                                    connected educational experience.
+                                </p>
+
+                                <span className="footer-motto">
+                                    Arena for Building Academic Warlords.
+                                </span>
+
+                            </div>
+
+                            <div className="footer-column">
+                                <h3>Explore</h3>
+
+                                <AnimatedLink href="#examinations">Examinations</AnimatedLink>
+                                <AnimatedLink href="#cbt-practice">CBT Practice</AnimatedLink>
+                                <AnimatedLink href="#learning-services">Learning Services</AnimatedLink>
+                                <AnimatedLink href="#past-questions">Past Questions</AnimatedLink>
+                                <AnimatedLink href="#video-lessons">Video Lessons</AnimatedLink>
+                            </div>
+
+                            <div className="footer-column">
+                                <h3>Discover</h3>
+
+                                <AnimatedLink href="#study-resources">Study Resources</AnimatedLink>
+                                <AnimatedLink href="#latest-news">Education News</AnimatedLink>
+                                <AnimatedLink href="#student-tools">Student Tools</AnimatedLink>
+                                <AnimatedLink href="#community">Community</AnimatedLink>
+                                <AnimatedLink href="#about">About Phoenix</AnimatedLink>
+                            </div>
+
+                            <div className="footer-column">
+                                <h3>Support</h3>
+
+                                <AnimatedLink href="#help-centre">Help Centre</AnimatedLink>
+                                <AnimatedLink href="#contact">Contact Us</AnimatedLink>
+                                <AnimatedLink href="#partnerships">Partnerships</AnimatedLink>
+                            </div>
+
+                            <div className="footer-column">
+                                <h3>Your Account</h3>
+
+                                <AnimatedLink href="/login">Log In</AnimatedLink>
+                                <AnimatedLink href="/signup">Create Account</AnimatedLink>
+                            </div>
+
+                        </div>
+
+                        <div className="footer-bottom">
+
+                            <p>
+                                © {new Date().getFullYear()} Phoenix Tutelage.
+                                All rights reserved.
+                            </p>
+
+                            <AnimatedLink href="#home" className="back-to-top">
+                                Back to Top ↑
+                            </AnimatedLink>
+
+                        </div>
+
                     </div>
 
-                    <div>
-                        <h3>Support</h3>
-                        <Link href="/help">Help & Support</Link>
-                        <Link href="/contact">Contact Us</Link>
-                    </div>
+                </footer>
 
-                    <div>
-                        <h3>Account</h3>
-                        <Link href="/login">Login</Link>
-                        <Link href="/signup">Create Account</Link>
-                    </div>
-                </div>
-
-                <div className="footer-bottom">
-                    © {new Date().getFullYear()} Phoenix Tutelage. All rights reserved.
-                </div>
-            </footer>
-
-        </main>
+            </main>
+        </>
     );
 }
