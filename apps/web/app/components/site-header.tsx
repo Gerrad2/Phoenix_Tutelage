@@ -18,11 +18,13 @@ const HOME_SECTIONS = [
 
 export default function SiteHeader() {
     const pathname = usePathname();
+
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isExaminationsOpen, setIsExaminationsOpen] = useState(false);
     const [activeSection, setActiveSection] = useState("home");
     const [theme, setTheme] = useState<Theme>("dark");
+
     const headerRef = useRef<HTMLElement>(null);
 
     const isExaminationPage = pathname.startsWith("/examinations/");
@@ -46,12 +48,13 @@ export default function SiteHeader() {
     // Switch theme
     const toggleTheme = () => {
         const newTheme: Theme = theme === "dark" ? "light" : "dark";
+
         setTheme(newTheme);
         document.documentElement.dataset.theme = newTheme;
         localStorage.setItem("phoenix-theme", newTheme);
     };
 
-    // Track header scroll and the visible homepage section
+    // Track scrolling and active homepage section
     useEffect(() => {
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 30);
@@ -63,7 +66,10 @@ export default function SiteHeader() {
             for (const sectionId of HOME_SECTIONS) {
                 const section = document.getElementById(sectionId);
 
-                if (section && section.getBoundingClientRect().top <= 170) {
+                if (
+                    section &&
+                    section.getBoundingClientRect().top <= 170
+                ) {
                     currentSection = sectionId;
                 }
             }
@@ -72,16 +78,26 @@ export default function SiteHeader() {
         };
 
         handleScroll();
-        window.addEventListener("scroll", handleScroll, { passive: true });
 
-        return () => window.removeEventListener("scroll", handleScroll);
+        window.addEventListener("scroll", handleScroll, {
+            passive: true,
+        });
+
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+        };
     }, [pathname]);
 
-    // Set the correct active navigation item when the route changes
+    // Update active navigation when route changes
     useEffect(() => {
         if (pathname === "/") {
             const hash = window.location.hash.replace("#", "");
-            if (HOME_SECTIONS.includes(hash as (typeof HOME_SECTIONS)[number])) {
+
+            if (
+                HOME_SECTIONS.includes(
+                    hash as (typeof HOME_SECTIONS)[number]
+                )
+            ) {
                 setActiveSection(hash);
             } else {
                 setActiveSection("home");
@@ -126,7 +142,7 @@ export default function SiteHeader() {
         };
     }, [isMenuOpen, isExaminationsOpen]);
 
-    // Close mobile menu when returning to desktop width
+    // Close mobile menu when returning to desktop
     useEffect(() => {
         const desktopQuery = window.matchMedia("(min-width: 851px)");
 
@@ -138,7 +154,10 @@ export default function SiteHeader() {
         };
 
         desktopQuery.addEventListener("change", handleResize);
-        return () => desktopQuery.removeEventListener("change", handleResize);
+
+        return () => {
+            desktopQuery.removeEventListener("change", handleResize);
+        };
     }, []);
 
     const closeMenu = () => {
@@ -160,22 +179,32 @@ export default function SiteHeader() {
             type="button"
             className="theme-toggle"
             onClick={toggleTheme}
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"
+                } mode`}
             aria-pressed={theme === "light"}
-            title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            title={`Switch to ${theme === "dark" ? "light" : "dark"
+                } mode`}
         >
-            <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
+            <span aria-hidden="true">
+                {theme === "dark" ? "☀" : "☾"}
+            </span>
         </button>
     );
 
     return (
         <header
             ref={headerRef}
-            className={`site-header ${isScrolled ? "header-scrolled" : ""}`}
+            className={`site-header ${isScrolled ? "header-scrolled" : ""
+                }`}
         >
             <div className="header-inner">
+
                 {/* BRAND */}
-                <Link href="/" className="header-brand" onClick={closeMenu}>
+                <Link
+                    href="/"
+                    className="header-brand"
+                    onClick={closeMenu}
+                >
                     <span className="header-brand-icon">
                         <Image
                             src="/images/phoenix-logo.png"
@@ -195,41 +224,79 @@ export default function SiteHeader() {
                 {/* MAIN NAVIGATION */}
                 <nav
                     id="phoenix-mobile-navigation"
-                    className={`main-nav ${isMenuOpen ? "mobile-nav-open" : ""}`}
+                    className={`main-nav ${isMenuOpen ? "mobile-nav-open" : ""
+                        }`}
                     aria-label="Main navigation"
                 >
                     <Link
                         href="/"
-                        className={isActive("home") ? "nav-active" : ""}
-                        aria-current={isHomePage && activeSection === "home" ? "page" : undefined}
+                        className={
+                            isActive("home") ? "nav-active" : ""
+                        }
+                        aria-current={
+                            isHomePage && activeSection === "home"
+                                ? "page"
+                                : undefined
+                        }
                         onClick={closeMenu}
                     >
                         Home
                     </Link>
 
-                    <div className={`nav-dropdown ${isExaminationsOpen ? "dropdown-open" : ""}`}>
+                    {/* EXAMINATIONS DROPDOWN */}
+                    <div
+                        className={`nav-dropdown ${isExaminationsOpen ? "dropdown-open" : ""
+                            }`}
+                    >
                         <button
                             type="button"
-                            className={`nav-dropdown-trigger ${isExaminationPage || isActive("examinations") ? "nav-active" : ""}`}
+                            className={`nav-dropdown-trigger ${isExaminationPage ||
+                                isActive("examinations")
+                                ? "nav-active"
+                                : ""
+                                }`}
                             aria-expanded={isExaminationsOpen}
                             aria-haspopup="true"
-                            onClick={() => setIsExaminationsOpen((open) => !open)}
+                            onClick={() =>
+                                setIsExaminationsOpen((open) => !open)
+                            }
                         >
                             Examinations
-                            <span className="nav-dropdown-chevron" aria-hidden="true">⌄</span>
+
+                            <span
+                                className="nav-dropdown-chevron"
+                                aria-hidden="true"
+                            >
+
+                            </span>
                         </button>
 
                         <div className="nav-dropdown-menu">
-                            <Link href="/examinations/jamb" onClick={closeMenu}>
+                            <Link
+                                href="/examinations/jamb"
+                                onClick={closeMenu}
+                            >
                                 JAMB / UTME
                             </Link>
-                            <Link href="/examinations/post-utme" onClick={closeMenu}>
+
+                            <Link
+                                href="/examinations/post-utme"
+                                onClick={closeMenu}
+                            >
                                 Post-UTME
                             </Link>
-                            <Link href="/examinations/waec" onClick={closeMenu}>
+
+                            <Link
+                                href="/examinations/waec"
+                                onClick={closeMenu}
+                            >
                                 WAEC / WASSCE
                             </Link>
-                            <Link href={sectionLink("examinations")} onClick={closeMenu}>
+
+                            <Link
+                                href={sectionLink("examinations")}
+                                onClick={closeMenu}
+                            >
                                 All Examinations
                             </Link>
                         </div>
@@ -237,7 +304,11 @@ export default function SiteHeader() {
 
                     <Link
                         href={sectionLink("cbt-practice")}
-                        className={isActive("cbt-practice") ? "nav-active" : ""}
+                        className={
+                            isActive("cbt-practice")
+                                ? "nav-active"
+                                : ""
+                        }
                         onClick={closeMenu}
                     >
                         CBT Practice
@@ -245,7 +316,11 @@ export default function SiteHeader() {
 
                     <Link
                         href={sectionLink("learning-services")}
-                        className={isActive("learning-services") ? "nav-active" : ""}
+                        className={
+                            isActive("learning-services")
+                                ? "nav-active"
+                                : ""
+                        }
                         onClick={closeMenu}
                     >
                         Resources
@@ -253,7 +328,11 @@ export default function SiteHeader() {
 
                     <Link
                         href={sectionLink("latest-news")}
-                        className={isActive("latest-news") ? "nav-active" : ""}
+                        className={
+                            isActive("latest-news")
+                                ? "nav-active"
+                                : ""
+                        }
                         onClick={closeMenu}
                     >
                         Education News
@@ -261,7 +340,11 @@ export default function SiteHeader() {
 
                     <Link
                         href={sectionLink("student-tools")}
-                        className={isActive("student-tools") ? "nav-active" : ""}
+                        className={
+                            isActive("student-tools")
+                                ? "nav-active"
+                                : ""
+                        }
                         onClick={closeMenu}
                     >
                         Study Tools
@@ -270,9 +353,15 @@ export default function SiteHeader() {
                     {/* MOBILE ACCOUNT ACTIONS */}
                     <div className="mobile-nav-actions">
                         {themeButton}
-                        <Link href="/login" className="login-link" onClick={closeMenu}>
+
+                        <Link
+                            href="/login"
+                            className="login-link"
+                            onClick={closeMenu}
+                        >
                             Login
                         </Link>
+
                         <Link
                             href="/signup"
                             className="button button-gold header-signup"
@@ -287,6 +376,7 @@ export default function SiteHeader() {
                 <div className="header-actions">
                     <label className="subject-search">
                         <span aria-hidden="true">⌕</span>
+
                         <input
                             type="search"
                             placeholder="Search subjects..."
@@ -296,9 +386,17 @@ export default function SiteHeader() {
 
                     {themeButton}
 
-                    <Link href="/login" className="login-link">Login</Link>
+                    <Link
+                        href="/login"
+                        className="login-link"
+                    >
+                        Login
+                    </Link>
 
-                    <Link href="/signup" className="button button-gold header-signup">
+                    <Link
+                        href="/signup"
+                        className="button button-gold header-signup"
+                    >
                         Sign Up
                     </Link>
                 </div>
@@ -306,8 +404,13 @@ export default function SiteHeader() {
                 {/* MOBILE MENU BUTTON */}
                 <button
                     type="button"
-                    className={`mobile-menu-toggle ${isMenuOpen ? "menu-open" : ""}`}
-                    aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+                    className={`mobile-menu-toggle ${isMenuOpen ? "menu-open" : ""
+                        }`}
+                    aria-label={
+                        isMenuOpen
+                            ? "Close navigation menu"
+                            : "Open navigation menu"
+                    }
                     aria-expanded={isMenuOpen}
                     aria-controls="phoenix-mobile-navigation"
                     onClick={toggleMenu}
@@ -316,6 +419,7 @@ export default function SiteHeader() {
                     <span />
                     <span />
                 </button>
+
             </div>
         </header>
     );
