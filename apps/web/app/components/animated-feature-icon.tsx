@@ -1,7 +1,6 @@
-
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
 export default function AnimatedFeatureIcon({
@@ -9,17 +8,27 @@ export default function AnimatedFeatureIcon({
 }: {
     children: ReactNode;
 }) {
+    const shouldReduceMotion = useReducedMotion();
+
     return (
         <motion.span
             className="feature-icon"
-            whileHover={{
-                y: -5,
-                scale: 1.08,
-                rotate: -3,
-            }}
-            whileTap={{
-                scale: 0.94,
-            }}
+            whileHover={
+                shouldReduceMotion
+                    ? undefined
+                    : {
+                        y: -5,
+                        scale: 1.08,
+                        rotate: -3,
+                    }
+            }
+            whileTap={
+                shouldReduceMotion
+                    ? undefined
+                    : {
+                        scale: 0.94,
+                    }
+            }
             transition={{
                 type: "spring",
                 stiffness: 350,
