@@ -9,6 +9,7 @@ import AnimatedPanel from "../components/animated-panel";
 import AnimatedBadge from "../components/animated-badge";
 import AnimatedTooltip from "../components/animated-tooltip";
 import FlipCard from "../components/flip-card";
+import ContactForm from "../components/contact-form";
 
 /* =========================================
    PHOENIX TUTELAGE
@@ -1034,6 +1035,18 @@ export default function HomePage() {
                                     <ArrowIcon />
                                 </AnimatedLink>
                             </AnimatedCard>
+
+                            <div className="contact-form-wrapper">
+                                <div className="contact-form-heading">
+                                    <h3>Send Us a Message</h3>
+                                    <p>
+                                        Have something to ask? Fill out the form below and
+                                        let us know how Phoenix can help.
+                                    </p>
+                                </div>
+
+                                <ContactForm />
+                            </div>
 
                         </div>
 
