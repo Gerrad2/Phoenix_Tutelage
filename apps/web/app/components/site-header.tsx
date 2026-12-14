@@ -172,7 +172,7 @@ export default function SiteHeader() {
                         CBT Practice
                     </a>
 
-                    <a href="#portal-services" onClick={closeMenu}>
+                    <a href="#learning-services" onClick={closeMenu}>
                         Resources
                     </a>
 

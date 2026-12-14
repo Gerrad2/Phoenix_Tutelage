@@ -21,7 +21,7 @@ const examinations = [
         description:
             "Prepare for your university entrance examination with structured practice, past questions and CBT simulations.",
         tag: "University Admission",
-        href: "/signup",
+        href: "/examinations/jamb",
     },
     {
         number: "02",
@@ -29,7 +29,7 @@ const examinations = [
         description:
             "Get ready for your university's screening examination with focused practice and relevant study materials.",
         tag: "University Screening",
-        href: "/signup",
+        href: "/examinations/post-utme",
     },
     {
         number: "03",
@@ -37,7 +37,7 @@ const examinations = [
         description:
             "Build confidence across your subjects with practice questions, learning resources and revision tools.",
         tag: "Secondary Education",
-        href: "/signup",
+        href: "/examinations/waec",
     },
 ];
 
