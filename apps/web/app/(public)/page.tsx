@@ -1036,21 +1036,21 @@ export default function HomePage() {
                                 </AnimatedLink>
                             </AnimatedCard>
 
-                            <div className="contact-form-wrapper">
-                                <div className="contact-form-heading">
-                                    <h3>Send Us a Message</h3>
-                                    <p>
-                                        Have something to ask? Fill out the form below and
-                                        let us know how Phoenix can help.
-                                    </p>
-                                </div>
-
-                                <ContactForm />
-                            </div>
-
                         </div>
 
+                        <div className="contact-form-wrapper" id="partnership-enquiry">
+                            <div className="contact-form-heading">
+                                <h3>Send Us a Message</h3>
+                                <p>
+                                    Have something to ask? Fill out the form below and
+                                    let us know how Phoenix can help.
+                                </p>
+                            </div>
+
+                            <ContactForm />
+                        </div>
                     </div>
+
                 </section>
 
                 {/* HELP CENTRE */}
@@ -1138,7 +1138,7 @@ export default function HomePage() {
                             </p>
                         </div>
 
-                        <AnimatedLink href="#contact" className="primary-button">
+                        <AnimatedLink href="#partnership-enquiry" className="primary-button">
                             Discuss a Partnership
                             <ArrowIcon />
                         </AnimatedLink>

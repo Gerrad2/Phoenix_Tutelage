@@ -125,6 +125,7 @@ export default function PhoenixAnimations() {
                 ].join(", ");
 
                 const revealGroups = [
+                    ".section-heading > *",
                     ".cbt-content",
                     ".cbt-visual",
                     ".split-content",
@@ -192,28 +193,6 @@ export default function PhoenixAnimations() {
                         }
                     });
 
-
-                /* =====================================
-                   SECTION HEADING ANIMATIONS
-                ===================================== */
-
-                gsap.utils
-                    .toArray<HTMLElement>(".section-heading")
-                    .forEach((heading) => {
-
-                        gsap.from(heading.children, {
-                            y: 25,
-                            autoAlpha: 0,
-                            duration: 0.8,
-                            stagger: 0.12,
-                            ease: "power3.out",
-                            scrollTrigger: {
-                                trigger: heading,
-                                start: "top 88%",
-                                once: true,
-                            },
-                        });
-                    });
 
 
                 /* =====================================
