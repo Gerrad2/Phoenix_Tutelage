@@ -5362,3 +5362,24 @@ img {
     width: 100%;
   }
 }
+
+/* Phoenix circular logo — remove square corners */
+.auth-brand-top img,
+.auth-mobile-logo img {
+  width: 58px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 50%;
+  overflow: hidden;
+  background: transparent;
+  box-shadow: none;
+  filter: none;
+}
+
+/* Remove the black background around the Phoenix logo */
+img[src*="phoenix-logo.png"] {
+  background: transparent !important;
+  mix-blend-mode: screen;
+  filter: none;
+  box-shadow: none;
+}
