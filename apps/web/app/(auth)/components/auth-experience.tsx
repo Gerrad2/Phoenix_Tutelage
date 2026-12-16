@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useEffect, useRef, type FormEvent } from "react";
 import Image from "next/image";
 import { apiRequest } from "../../../lib/api";
 
@@ -20,6 +20,10 @@ export default function AuthExperience({
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [formMessage, setFormMessage] = useState("");
     const [messageType, setMessageType] = useState<"error" | "success" | "">("");
+    const [dateOfBirth, setDateOfBirth] = useState("");
+    const [calendarOpen, setCalendarOpen] = useState(false);
+    const [calendarMonth, setCalendarMonth] = useState(() => new Date());
+    const calendarRef = useRef<HTMLDivElement>(null);
 
     const isLogin = mode === "login";
 
@@ -75,6 +79,7 @@ export default function AuthExperience({
                     email,
                     password,
                     accountType,
+                    dateOfBirth,
                 }),
             });
 
@@ -95,6 +100,76 @@ export default function AuthExperience({
             setIsSubmitting(false);
         }
     }
+
+    const monthNames = [
+        "January", "February", "March", "April",
+        "May", "June", "July", "August",
+        "September", "October", "November", "December",
+    ];
+
+    const firstDay = new Date(
+        calendarMonth.getFullYear(),
+        calendarMonth.getMonth(),
+        1
+    ).getDay();
+
+    const daysInMonth = new Date(
+        calendarMonth.getFullYear(),
+        calendarMonth.getMonth() + 1,
+        0
+    ).getDate();
+
+    function changeMonth(direction: number) {
+        setCalendarMonth(current =>
+            new Date(
+                current.getFullYear(),
+                current.getMonth() + direction,
+                1
+            )
+        );
+    }
+    useEffect(() => {
+    if (!calendarOpen) return;
+
+    const handleOutsideClick = (event: PointerEvent) => {
+        if (
+            calendarRef.current &&
+            !calendarRef.current.contains(event.target as Node)
+        ) {
+            setCalendarOpen(false);
+        }
+    };
+
+    const handleEscape = (event: KeyboardEvent) => {
+        if (event.key === "Escape") {
+            setCalendarOpen(false);
+        }
+    };
+
+    document.addEventListener("pointerdown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+        document.removeEventListener("pointerdown", handleOutsideClick);
+        document.removeEventListener("keydown", handleEscape);
+    };
+}, [calendarOpen]);
+
+    function selectDate(day: number) {
+        const year = calendarMonth.getFullYear();
+        const month = String(calendarMonth.getMonth() + 1).padStart(2, "0");
+        const date = String(day).padStart(2, "0");
+
+        setDateOfBirth(`${year}-${month}-${date}`);
+        setCalendarOpen(false);
+    }
+
+    const formattedDate = dateOfBirth
+        ? new Date(`${dateOfBirth}T00:00:00`).toLocaleDateString(
+            "en-GB",
+            { day: "numeric", month: "long", year: "numeric" }
+        )
+        : "";
 
     function switchMode() {
         setMode(isLogin ? "signup" : "login");
@@ -189,6 +264,173 @@ export default function AuthExperience({
                                 </>
                             )}
 
+                            {mode === "signup" && (
+                                <div
+    className="auth-field auth-date-field"
+    ref={calendarRef}
+>
+                                    <label htmlFor="dateOfBirth">Date of birth</label>
+
+                                    <input
+                                        type="hidden"
+                                        name="dateOfBirth"
+                                        value={dateOfBirth}
+                                    />
+
+                                    <button
+                                        type="button"
+                                        id="dateOfBirth"
+                                        className={`auth-date-trigger ${dateOfBirth ? "selected" : ""}`}
+                                        onClick={() => setCalendarOpen(!calendarOpen)}
+                                        aria-expanded={calendarOpen}
+                                        aria-haspopup="dialog"
+                                    >
+                                        <span>
+                                            {formattedDate || "Select your date of birth"}
+                                        </span>
+
+                                        <span aria-hidden="true">▦</span>
+                                    </button>
+
+                                    {calendarOpen && (
+                                        <div
+                                            className="auth-calendar"
+                                            role="dialog"
+                                            aria-label="Choose date of birth"
+                                        >
+                                            <div className="auth-calendar-header">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => changeMonth(-1)}
+                                                    aria-label="Previous month"
+                                                >
+                                                    ‹
+                                                </button>
+
+                                                <div className="auth-calendar-selectors">
+                                                    <select
+                                                        value={calendarMonth.getMonth()}
+                                                        aria-label="Select month"
+                                                        onChange={(e) => {
+                                                            setCalendarMonth(
+                                                                new Date(
+                                                                    calendarMonth.getFullYear(),
+                                                                    Number(e.target.value),
+                                                                    1
+                                                                )
+                                                            );
+                                                        }}
+                                                    >
+                                                        {monthNames.map((month, index) => (
+                                                            <option
+                                                                key={month}
+                                                                value={index}
+                                                                disabled={
+                                                                    calendarMonth.getFullYear() === new Date().getFullYear() &&
+                                                                    index > new Date().getMonth()
+                                                                }
+                                                            >
+                                                                {month}
+                                                            </option>
+                                                        ))}
+                                                    </select>
+
+                                                    <select
+                                                        value={calendarMonth.getFullYear()}
+                                                        aria-label="Select year"
+                                                        onChange={(e) => {
+                                                            const year = Number(e.target.value);
+                                                            const currentDate = new Date();
+
+                                                            const month =
+                                                                year === currentDate.getFullYear()
+                                                                    ? Math.min(calendarMonth.getMonth(), currentDate.getMonth())
+                                                                    : calendarMonth.getMonth();
+
+                                                            setCalendarMonth(new Date(year, month, 1));
+                                                        }}
+                                                    >
+                                                        {Array.from(
+                                                            { length: new Date().getFullYear() - 1900 + 1 },
+                                                            (_, index) => new Date().getFullYear() - index
+                                                        ).map((year) => (
+                                                            <option key={year} value={year}>
+                                                                {year}
+                                                            </option>
+                                                        ))}
+                                                    </select>
+                                                </div>
+
+                                                <button
+                                                    type="button"
+                                                    onClick={() => changeMonth(1)}
+                                                    disabled={
+                                                        calendarMonth.getFullYear() === new Date().getFullYear() &&
+                                                        calendarMonth.getMonth() === new Date().getMonth()
+                                                    }
+                                                    aria-label="Next month"
+                                                >
+                                                    ›
+                                                </button>
+                                            </div>
+
+                                            <div className="auth-calendar-grid">
+                                                {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(
+                                                    (day) => (
+                                                        <span
+                                                            key={day}
+                                                            className="auth-calendar-weekday"
+                                                        >
+                                                            {day}
+                                                        </span>
+                                                    )
+                                                )}
+
+                                                {Array.from({ length: firstDay }).map((_, index) => (
+                                                    <span key={`empty-${index}`} />
+                                                ))}
+
+                                                {Array.from(
+                                                    { length: daysInMonth },
+                                                    (_, index) => {
+                                                        const day = index + 1;
+                                                        const year = calendarMonth.getFullYear();
+
+                                                        const month = String(
+                                                            calendarMonth.getMonth() + 1
+                                                        ).padStart(2, "0");
+
+                                                        const date = String(day).padStart(2, "0");
+
+                                                        const value = `${year}-${month}-${date}`;
+
+                                                        const isFuture =
+                                                            new Date(
+                                                                year,
+                                                                calendarMonth.getMonth(),
+                                                                day
+                                                            ) > new Date();
+
+                                                        return (
+                                                            <button
+                                                                key={day}
+                                                                type="button"
+                                                                disabled={isFuture}
+                                                                className={
+                                                                    dateOfBirth === value ? "active" : ""
+                                                                }
+                                                                onClick={() => selectDate(day)}
+                                                            >
+                                                                {day}
+                                                            </button>
+                                                        );
+                                                    }
+                                                )}
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            )}
                             <div className="auth-field">
                                 <label htmlFor="email">Email address</label>
                                 <input

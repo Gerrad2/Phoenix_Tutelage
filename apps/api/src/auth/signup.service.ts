@@ -29,6 +29,7 @@ export class SignupService {
         password: string,
         displayName: string,
         accountType: SignupAccountType,
+        dateOfBirth: string,
     ): Promise<typeof SIGNUP_REPLY> {
 
         // Validate values again at the service boundary.
@@ -40,6 +41,26 @@ export class SignupService {
 
         if (accountType !== 'student' && accountType !== 'tutor') {
             throw new Error('Invalid account type.');
+        }
+
+        // Validate date of birth.
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(dateOfBirth)) {
+            throw new Error('Invalid date of birth.');
+        }
+
+        const year = Number(dateOfBirth.slice(0, 4));
+        const month = Number(dateOfBirth.slice(5, 7));
+        const day = Number(dateOfBirth.slice(8, 10));
+
+        const parsedDate = new Date(Date.UTC(year, month - 1, day));
+
+        if (
+            parsedDate.getUTCFullYear() !== year ||
+            parsedDate.getUTCMonth() !== month - 1 ||
+            parsedDate.getUTCDate() !== day ||
+            parsedDate.getTime() > Date.now()
+        ) {
+            throw new Error('Invalid date of birth.');
         }
 
         // Hash the password on BOTH paths to reduce timing-based email enumeration.
@@ -93,12 +114,12 @@ export class SignupService {
                 [userId, passwordHash],
             );
 
-            // 3. Create the user's profile.
+            // 3. Create the user's profile and save date of birth.
             await client.query(
                 `insert into public.user_profiles
-                    (user_id, display_name)
-                 values ($1, $2)`,
-                [userId, cleanName],
+                    (user_id, display_name, date_of_birth)
+                 values ($1, $2, $3)`,
+                [userId, cleanName, dateOfBirth],
             );
 
             // 4. Assign the selected public signup role.

@@ -20,6 +20,8 @@ import {
 
 // Validation rules.
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
 const MIN_PASSWORD = 8;
 const MAX_PASSWORD = 128;
 const MAX_EMAIL = 254;
@@ -30,6 +32,7 @@ interface SignupBody {
     password: string;
     fullName: string;
     accountType: SignupAccountType;
+    dateOfBirth: string;
 }
 
 // Validate and clean the signup request.
@@ -40,7 +43,8 @@ function parseSignupBody(body: unknown): SignupBody {
         typeof raw['email'] !== 'string' ||
         typeof raw['password'] !== 'string' ||
         typeof raw['fullName'] !== 'string' ||
-        typeof raw['accountType'] !== 'string'
+        typeof raw['accountType'] !== 'string' ||
+        typeof raw['dateOfBirth'] !== 'string'
     ) {
         throw new BadRequestException(
             'Complete all required registration fields.',
@@ -51,6 +55,7 @@ function parseSignupBody(body: unknown): SignupBody {
     const password = raw['password'];
     const fullName = raw['fullName'].trim();
     const accountType = raw['accountType'];
+    const dateOfBirth = raw['dateOfBirth'].trim();
 
     // Email validation.
     if (
@@ -79,6 +84,30 @@ function parseSignupBody(body: unknown): SignupBody {
         );
     }
 
+    // Date of birth validation.
+    if (!DATE_PATTERN.test(dateOfBirth)) {
+        throw new BadRequestException('Select a valid date of birth.');
+    }
+
+    const year = Number(dateOfBirth.slice(0, 4));
+    const month = Number(dateOfBirth.slice(5, 7));
+    const day = Number(dateOfBirth.slice(8, 10));
+
+    const parsedDate = new Date(Date.UTC(year, month - 1, day));
+    if (
+        parsedDate.getUTCFullYear() !== year ||
+        parsedDate.getUTCMonth() !== month - 1 ||
+        parsedDate.getUTCDate() !== day
+    ) {
+        throw new BadRequestException('Enter a valid date of birth.');
+    }
+
+    if (parsedDate.getTime() > Date.now()) {
+        throw new BadRequestException(
+            'Date of birth cannot be in the future.',
+        );
+    }
+
     // Only Student and Tutor registration is publicly permitted.
     if (accountType !== 'student' && accountType !== 'tutor') {
         throw new BadRequestException('Select a valid account type.');
@@ -89,6 +118,7 @@ function parseSignupBody(body: unknown): SignupBody {
         password,
         fullName,
         accountType,
+        dateOfBirth,
     };
 }
 
@@ -105,6 +135,7 @@ export class AuthController {
             password,
             fullName,
             accountType,
+            dateOfBirth,
         } = parseSignupBody(body);
 
         return this.signup.signup(
@@ -112,6 +143,7 @@ export class AuthController {
             password,
             fullName,
             accountType,
+            dateOfBirth,
         );
     }
 }

@@ -1437,3 +1437,277 @@ img[src*="phoenix-logo.png"] {
     opacity: 0.65;
     cursor: not-allowed;
 }
+
+/* =========================================
+   PHOENIX DATE OF BIRTH PICKER
+========================================= */
+
+.auth-date-field {
+    position: relative;
+    width: 100%;
+}
+
+.auth-date-trigger {
+    width: 100%;
+    min-height: 54px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border: 1px solid var(--phoenix-border);
+    border-radius: 12px;
+    background: #fff;
+
+    color: var(--phoenix-muted);
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+
+    cursor: pointer;
+    transition: border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.auth-date-trigger:hover {
+    border-color: var(--phoenix-blue);
+}
+
+.auth-date-trigger:focus-visible {
+    outline: none;
+    border-color: var(--phoenix-blue);
+    box-shadow: 0 0 0 3px rgba(7, 82, 189, 0.12);
+}
+
+.auth-date-trigger.selected {
+    color: var(--phoenix-navy);
+    font-weight: 600;
+}
+
+.auth-date-trigger span:last-child {
+    color: var(--phoenix-blue);
+    font-size: 20px;
+}
+
+/* CALENDAR POPUP */
+
+.auth-calendar {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    z-index: 100;
+
+    width: min(100%, 330px);
+    padding: 18px;
+
+    background: #fff;
+    border: 1px solid var(--phoenix-border);
+    border-radius: 16px;
+
+    box-shadow: 0 16px 45px rgba(3, 19, 51, 0.16);
+
+    animation: phoenixCalendarIn 0.2s ease-out;
+}
+
+@keyframes phoenixCalendarIn {
+    from {
+        opacity: 0;
+        transform: translateY(-7px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* CALENDAR HEADER */
+
+.auth-calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.auth-calendar-header strong {
+    color: var(--phoenix-navy);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.auth-calendar-header button {
+    width: 34px;
+    height: 34px;
+
+    display: grid;
+    place-items: center;
+
+    border: none;
+    border-radius: 9px;
+    background: var(--phoenix-light);
+
+    color: var(--phoenix-navy);
+    font-size: 23px;
+
+    cursor: pointer;
+    transition: background 0.2s ease,
+        color 0.2s ease;
+}
+
+.auth-calendar-header button:hover {
+    background: var(--phoenix-navy);
+    color: #fff;
+}
+
+/* CALENDAR GRID */
+
+.auth-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    text-align: center;
+}
+
+.auth-calendar-weekday {
+    padding: 7px 0;
+    color: var(--phoenix-muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.auth-calendar-grid button {
+    aspect-ratio: 1;
+    width: 100%;
+
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+
+    color: var(--phoenix-text);
+    font-size: 13px;
+
+    cursor: pointer;
+    transition: background 0.18s ease,
+        color 0.18s ease;
+}
+
+.auth-calendar-grid button:hover:not(:disabled) {
+    background: rgba(7, 82, 189, 0.1);
+    color: var(--phoenix-blue);
+}
+
+.auth-calendar-grid button.active {
+    background: var(--phoenix-navy);
+    color: #fff;
+    font-weight: 700;
+}
+
+.auth-calendar-grid button:disabled {
+    color: #c7ceda;
+    cursor: not-allowed;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .auth-calendar {
+        width: 100%;
+        padding: 14px;
+    }
+
+    .auth-calendar-grid {
+        gap: 3px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-calendar {
+        animation: none;
+    }
+
+    .auth-date-trigger,
+    .auth-calendar-header button,
+    .auth-calendar-grid button {
+        transition: none;
+    }
+}
+
+/* =========================================
+   FIX: DATE PICKER TEXT VISIBILITY
+========================================= */
+
+.auth-calendar {
+    background: #ffffff !important;
+    opacity: 1 !important;
+}
+
+.auth-calendar-grid .auth-calendar-weekday {
+    color: #D3AF37 !important;
+    opacity: 1 !important;
+    font-weight: 700;
+}
+
+.auth-calendar-grid>button {
+    color: #102754 !important;
+    opacity: 1 !important;
+    font-weight: 500;
+}
+
+.auth-calendar-grid>button:hover:not(:disabled) {
+    background: #eaf1fc !important;
+    color: #0752bd !important;
+}
+
+.auth-calendar-grid>button.active {
+    background: #061b49 !important;
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+.auth-calendar-grid>button:disabled {
+    color: #c0c8d5 !important;
+    opacity: 1 !important;
+    cursor: not-allowed;
+}
+
+/* CALENDAR MONTH AND YEAR SELECTORS */
+
+.auth-calendar-selectors {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.auth-calendar-selectors select {
+    appearance: none;
+    border: none;
+    outline: none;
+    background: #f3f6fd;
+    color: #061b49;
+    border-radius: 8px;
+    padding: 9px 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.auth-calendar-selectors select:hover {
+    background: #e5edfa;
+}
+
+.auth-calendar-selectors select:focus-visible {
+    outline: 2px solid #0752bd;
+    outline-offset: 2px;
+}
+
+.auth-calendar-header>button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
