@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Image from "next/image";
+import { apiRequest } from "../../../lib/api";
 
 type AuthMode = "login" | "signup";
 type AccountType = "student" | "tutor";
@@ -16,13 +17,83 @@ export default function AuthExperience({
     const [mode, setMode] = useState<AuthMode>(initialMode);
     const [accountType, setAccountType] = useState<AccountType>("student");
     const [showPassword, setShowPassword] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [formMessage, setFormMessage] = useState("");
+    const [messageType, setMessageType] = useState<"error" | "success" | "">("");
 
     const isLogin = mode === "login";
 
-    function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
-        // Authentication logic comes later.
+        setFormMessage("");
+        setMessageType("");
+
+        if (isLogin) {
+            setFormMessage("Login functionality is not connected yet.");
+            setMessageType("error");
+            return;
+        }
+        const form = event.currentTarget;
+
+        const formData = new FormData(form);
+
+        const fullName = String(formData.get("fullName") || "").trim();
+        const email = String(formData.get("email") || "").trim();
+        const password = String(formData.get("password") || "");
+        const confirmPassword = String(formData.get("confirmPassword") || "");
+        const termsAccepted = formData.get("terms") === "on";
+
+        if (!fullName || !email || !password || !confirmPassword) {
+            setFormMessage("Please complete all required fields.");
+            setMessageType("error");
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            setFormMessage("Your passwords do not match.");
+            setMessageType("error");
+            return;
+        }
+
+        if (!termsAccepted) {
+            setFormMessage("Please accept the terms and conditions.");
+            setMessageType("error");
+            return;
+        }
+
+        try {
+            setIsSubmitting(true);
+
+            const result = await apiRequest<{
+                ok: boolean;
+                message: string;
+            }>("/auth/signup", {
+                method: "POST",
+                body: JSON.stringify({
+                    fullName,
+                    email,
+                    password,
+                    accountType,
+                }),
+            });
+
+            setFormMessage(result.message);
+            setMessageType("success");
+
+            form.reset();
+
+        } catch (error) {
+            setFormMessage(
+                error instanceof Error
+                    ? error.message
+                    : "Registration failed. Please try again."
+            );
+            setMessageType("error");
+
+        } finally {
+            setIsSubmitting(false);
+        }
     }
 
     function switchMode() {
@@ -193,10 +264,28 @@ export default function AuthExperience({
                                 </label>
                             )}
 
-                            <button type="submit" className="auth-submit">
+                            {formMessage && (
+                                <div
+                                    className={`auth-message ${messageType}`}
+                                    role="alert"
+                                >
+                                    {formMessage}
+                                </div>
+                            )}
+
+                            <button
+                                type="submit"
+                                className="auth-submit"
+                                disabled={isSubmitting}
+                            >
                                 <span>
-                                    {isLogin ? "Sign in" : "Create account"}
+                                    {isSubmitting
+                                        ? "Creating account..."
+                                        : isLogin
+                                            ? "Sign in"
+                                            : "Create account"}
                                 </span>
+
                                 <span aria-hidden="true">→</span>
                             </button>
 

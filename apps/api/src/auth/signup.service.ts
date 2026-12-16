@@ -12,6 +12,8 @@ import { pool } from '../db';
 import { hashPassword } from './password';
 import { sendExistingAccountNotice, sendSignupEmail } from './mailer';
 
+export type SignupAccountType = 'student' | 'tutor';
+
 // The reply for every valid sign-up request, whatever happened inside.
 export const SIGNUP_REPLY = {
     ok: true,
@@ -22,71 +24,131 @@ export const SIGNUP_REPLY = {
 export class SignupService {
     private readonly logger = new Logger(SignupService.name);
 
-    // email: already trimmed and checked by the controller. password: already length-checked.
-    async signup(email: string, password: string): Promise<typeof SIGNUP_REPLY> {
-        // Hash the password on BOTH paths before touching the database.
-        // The new-account path and the existing-account path then take about the same time,
-        // so a timing difference cannot reveal which emails exist.
+    async signup(
+        email: string,
+        password: string,
+        displayName: string,
+        accountType: SignupAccountType,
+    ): Promise<typeof SIGNUP_REPLY> {
+
+        // Validate values again at the service boundary.
+        const cleanName = displayName.trim();
+
+        if (!cleanName || cleanName.length > 60) {
+            throw new Error('Display name must be between 1 and 60 characters.');
+        }
+
+        if (accountType !== 'student' && accountType !== 'tutor') {
+            throw new Error('Invalid account type.');
+        }
+
+        // Hash the password on BOTH paths to reduce timing-based email enumeration.
         const passwordHash = await hashPassword(password);
 
-        // The confirmation secret. Only its fingerprint (hash) is stored; the raw value goes in the email.
+        // Generate a confirmation token. Only its hash is stored.
         const rawToken = randomBytes(32).toString('base64url');
-        const tokenHash = createHash('sha256').update(rawToken).digest('hex');
+        const tokenHash = createHash('sha256')
+            .update(rawToken)
+            .digest('hex');
 
-        // One database connection for the whole sign-up, so the steps succeed or fail together.
         const client = await pool.connect();
+
         try {
             await client.query('begin');
 
-            // Is this email already in use? The email column is case-insensitive (citext),
-            // so "Name@Mail.com" and "name@mail.com" are treated as the same address.
-            const existing = await client.query('select id from public.auth_users where email = $1', [email]);
+            // Check whether the email already exists.
+            const existing = await client.query(
+                'select id from public.auth_users where email = $1',
+                [email],
+            );
 
             if ((existing.rowCount ?? 0) > 0) {
-                // Existing account: create nothing. Close the transaction, then tell the owner.
                 await client.query('commit');
-                // "void" + catch: the notice sends in the background, so this reply is not slowed down.
+
                 void sendExistingAccountNotice(email).catch((err) =>
-                    this.logger.error('Could not send existing-account notice', err),
+                    this.logger.error(
+                        'Could not send existing-account notice',
+                        err,
+                    ),
                 );
+
                 return SIGNUP_REPLY;
             }
 
-            // New account: the user row, then the password, then the confirmation link. All or nothing.
+            // 1. Create the authentication account.
             const user = await client.query<{ id: string }>(
-                'insert into public.auth_users (email) values ($1) returning id',
+                `insert into public.auth_users (email)
+                 values ($1)
+                 returning id`,
                 [email],
             );
+
             const userId = user.rows[0]!.id;
 
+            // 2. Save the password hash.
             await client.query(
-                'insert into public.auth_credentials (user_id, password_hash) values ($1, $2)',
+                `insert into public.auth_credentials
+                    (user_id, password_hash)
+                 values ($1, $2)`,
                 [userId, passwordHash],
             );
 
-            // The link is valid for 24 hours. The database rule rejects anything longer.
+            // 3. Create the user's profile.
+            await client.query(
+                `insert into public.user_profiles
+                    (user_id, display_name)
+                 values ($1, $2)`,
+                [userId, cleanName],
+            );
+
+            // 4. Assign the selected public signup role.
+            // Public signup cannot assign moderator or administrator roles.
+            await client.query(
+                `insert into public.user_roles
+                    (user_id, role_name, reason)
+                 values ($1, $2, $3)`,
+                [
+                    userId,
+                    accountType,
+                    'Assigned during self-service registration',
+                ],
+            );
+
+            // 5. Create the email verification record.
             await client.query(
                 `insert into public.auth_email_verifications
-           (user_id, token_hash, purpose, target_email, expires_at)
-         values ($1, $2, 'signup', $3, now() + interval '24 hours')`,
+                    (user_id, token_hash, purpose, target_email, expires_at)
+                 values ($1, $2, 'signup', $3, now() + interval '24 hours')`,
                 [userId, tokenHash, email],
             );
 
+            // Commit everything together.
             await client.query('commit');
 
+            // Send the verification email in the background.
             void sendSignupEmail(email, rawToken).catch((err) =>
-                this.logger.error('Could not send confirmation email', err),
+                this.logger.error(
+                    'Could not send confirmation email',
+                    err,
+                ),
             );
+
             return SIGNUP_REPLY;
+
         } catch (err: unknown) {
             await client.query('rollback');
 
-            // 23505 = unique violation. Two sign-ups for the same email at the same moment:
-            // the second one loses the race. It gets the same reply as any other duplicate.
-            if (typeof err === 'object' && err !== null && (err as { code?: string }).code === '23505') {
+            // Handle simultaneous registrations for the same email.
+            if (
+                typeof err === 'object' &&
+                err !== null &&
+                (err as { code?: string }).code === '23505'
+            ) {
                 return SIGNUP_REPLY;
             }
+
             throw err;
+
         } finally {
             client.release();
         }

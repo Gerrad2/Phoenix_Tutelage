@@ -5,38 +5,91 @@
  * This file only checks the shape of the request. The work happens in SignupService.
  */
 
-import { BadRequestException, Body, Controller, HttpCode, Post } from '@nestjs/common';
-import { SignupService } from './signup.service';
+import {
+    BadRequestException,
+    Body,
+    Controller,
+    HttpCode,
+    Post,
+} from '@nestjs/common';
 
-// The same rules as the browser (lib/validation.ts). The server check is the one that counts.
+import {
+    SignupService,
+    type SignupAccountType,
+} from './signup.service';
+
+// Validation rules.
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_PASSWORD = 8;
 const MAX_PASSWORD = 128;
 const MAX_EMAIL = 254;
+const MAX_NAME = 60;
 
-// Checks the body and returns clean values. Throws a plain message if something is wrong.
-function parseSignupBody(body: unknown): { email: string; password: string } {
+interface SignupBody {
+    email: string;
+    password: string;
+    fullName: string;
+    accountType: SignupAccountType;
+}
+
+// Validate and clean the signup request.
+function parseSignupBody(body: unknown): SignupBody {
     const raw = (body ?? {}) as Record<string, unknown>;
 
-    // The body must hold two text values. Anything else is refused.
-    if (typeof raw['email'] !== 'string' || typeof raw['password'] !== 'string') {
-        throw new BadRequestException('Enter your email and password.');
+    if (
+        typeof raw['email'] !== 'string' ||
+        typeof raw['password'] !== 'string' ||
+        typeof raw['fullName'] !== 'string' ||
+        typeof raw['accountType'] !== 'string'
+    ) {
+        throw new BadRequestException(
+            'Complete all required registration fields.',
+        );
     }
 
     const email = raw['email'].trim().toLowerCase();
     const password = raw['password'];
+    const fullName = raw['fullName'].trim();
+    const accountType = raw['accountType'];
 
-    if (email.length === 0 || email.length > MAX_EMAIL || !EMAIL_PATTERN.test(email)) {
+    // Email validation.
+    if (
+        email.length === 0 ||
+        email.length > MAX_EMAIL ||
+        !EMAIL_PATTERN.test(email)
+    ) {
         throw new BadRequestException('Enter a valid email address.');
     }
+
+    // Password validation.
     if (password.length < MIN_PASSWORD) {
-        throw new BadRequestException(`Use at least ${MIN_PASSWORD} characters.`);
+        throw new BadRequestException(
+            `Use at least ${MIN_PASSWORD} characters.`,
+        );
     }
+
     if (password.length > MAX_PASSWORD) {
         throw new BadRequestException('That password is too long.');
     }
 
-    return { email, password };
+    // Full name validation.
+    if (!fullName || fullName.length > MAX_NAME) {
+        throw new BadRequestException(
+            'Your name must be between 1 and 60 characters.',
+        );
+    }
+
+    // Only Student and Tutor registration is publicly permitted.
+    if (accountType !== 'student' && accountType !== 'tutor') {
+        throw new BadRequestException('Select a valid account type.');
+    }
+
+    return {
+        email,
+        password,
+        fullName,
+        accountType,
+    };
 }
 
 @Controller('auth')
@@ -44,11 +97,21 @@ export class AuthController {
     constructor(private readonly signup: SignupService) { }
 
     // POST /auth/signup
-    // HttpCode(200): the reply is a normal success, the same for every valid request.
     @Post('signup')
     @HttpCode(200)
     async register(@Body() body: unknown) {
-        const { email, password } = parseSignupBody(body);
-        return this.signup.signup(email, password);
+        const {
+            email,
+            password,
+            fullName,
+            accountType,
+        } = parseSignupBody(body);
+
+        return this.signup.signup(
+            email,
+            password,
+            fullName,
+            accountType,
+        );
     }
 }
