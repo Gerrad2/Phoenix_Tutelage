@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, type FormEvent } from "react";
 import Image from "next/image";
 import { apiRequest } from "../../../lib/api";
+import { useRouter } from "next/navigation";
 
 type AuthMode = "login" | "signup";
 type AccountType = "student" | "tutor";
@@ -24,6 +25,7 @@ export default function AuthExperience({
     const [calendarOpen, setCalendarOpen] = useState(false);
     const [calendarMonth, setCalendarMonth] = useState(() => new Date());
     const calendarRef = useRef<HTMLDivElement>(null);
+    const router = useRouter();
 
     const isLogin = mode === "login";
 
@@ -83,10 +85,7 @@ export default function AuthExperience({
                 }),
             });
 
-            setFormMessage(result.message);
-            setMessageType("success");
-
-            form.reset();
+            router.push(`/check-email?email=${encodeURIComponent(email)}`);
 
         } catch (error) {
             setFormMessage(
@@ -129,31 +128,31 @@ export default function AuthExperience({
         );
     }
     useEffect(() => {
-    if (!calendarOpen) return;
+        if (!calendarOpen) return;
 
-    const handleOutsideClick = (event: PointerEvent) => {
-        if (
-            calendarRef.current &&
-            !calendarRef.current.contains(event.target as Node)
-        ) {
-            setCalendarOpen(false);
-        }
-    };
+        const handleOutsideClick = (event: PointerEvent) => {
+            if (
+                calendarRef.current &&
+                !calendarRef.current.contains(event.target as Node)
+            ) {
+                setCalendarOpen(false);
+            }
+        };
 
-    const handleEscape = (event: KeyboardEvent) => {
-        if (event.key === "Escape") {
-            setCalendarOpen(false);
-        }
-    };
+        const handleEscape = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                setCalendarOpen(false);
+            }
+        };
 
-    document.addEventListener("pointerdown", handleOutsideClick);
-    document.addEventListener("keydown", handleEscape);
+        document.addEventListener("pointerdown", handleOutsideClick);
+        document.addEventListener("keydown", handleEscape);
 
-    return () => {
-        document.removeEventListener("pointerdown", handleOutsideClick);
-        document.removeEventListener("keydown", handleEscape);
-    };
-}, [calendarOpen]);
+        return () => {
+            document.removeEventListener("pointerdown", handleOutsideClick);
+            document.removeEventListener("keydown", handleEscape);
+        };
+    }, [calendarOpen]);
 
     function selectDate(day: number) {
         const year = calendarMonth.getFullYear();
@@ -266,9 +265,9 @@ export default function AuthExperience({
 
                             {mode === "signup" && (
                                 <div
-    className="auth-field auth-date-field"
-    ref={calendarRef}
->
+                                    className="auth-field auth-date-field"
+                                    ref={calendarRef}
+                                >
                                     <label htmlFor="dateOfBirth">Date of birth</label>
 
                                     <input

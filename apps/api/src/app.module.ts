@@ -14,12 +14,21 @@ import { MeController } from './me/me.controller';
 import { SessionController } from './auth/session.controller';
 import { AuthController } from './auth/auth.controller';
 import { SignupService } from './auth/signup.service';
+import { EmailVerificationController } from './auth/email-verification.controller';
+import { EmailVerificationService } from './auth/email-verification.service';
 
 @Module({
     imports: [],
-    // The web addresses this API answers.
-    controllers: [HealthController, MeController, SessionController, AuthController],
-    // The services those controllers use. AuthController needs SignupService.
-    providers: [SignupService],
+    controllers: [
+        HealthController,
+        MeController,
+        SessionController,
+        AuthController,
+        EmailVerificationController,
+    ],
+    providers: [
+        SignupService,
+        EmailVerificationService,
+    ],
 })
 export class AppModule { }

@@ -1711,3 +1711,707 @@ img[src*="phoenix-logo.png"] {
     opacity: 0.35;
     cursor: not-allowed;
 }
+
+/* =========================================
+   EMAIL VERIFICATION — LIQUID GLASS
+========================================= */
+
+.verification-content {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 520px);
+    padding: 52px 42px;
+    text-align: center;
+
+    background: linear-gradient(145deg,
+            rgba(255, 255, 255, 0.16),
+            rgba(255, 255, 255, 0.055));
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 28px;
+
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+    color: #ffffff;
+}
+
+.verification-content h1 {
+    margin-bottom: 16px;
+    color: #ffffff;
+    font-size: clamp(26px, 4vw, 34px);
+    font-weight: 750;
+    letter-spacing: -1px;
+}
+
+.verification-content p {
+    margin-bottom: 28px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.verification-content a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 26px;
+
+    border-radius: 999px;
+    background: #ffbd24;
+    color: #061b49;
+
+    font-size: 14px;
+    font-weight: 750;
+    text-decoration: none;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.verification-content a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 189, 36, 0.25);
+}
+
+@media (max-width: 600px) {
+    .verification-content {
+        padding: 40px 25px;
+        border-radius: 23px;
+    }
+}
+
+/* =========================================
+   CHECK YOUR EMAIL
+   Split Liquid-Glass Authentication Layout
+========================================= */
+
+.check-email-page {
+    padding: 35px;
+}
+
+.check-email-shell {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    width: 100%;
+    max-width: 1450px;
+    min-height: 760px;
+    overflow: hidden;
+
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 30px;
+
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.16),
+            rgba(255, 255, 255, 0.055));
+
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+
+    box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* LEFT SIDE */
+
+.check-email-info {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 65px 60px;
+    color: #ffffff;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.check-email-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.check-email-brand img {
+    object-fit: contain;
+}
+
+.check-email-intro {
+    max-width: 560px;
+    margin: auto 0;
+}
+
+.check-email-intro h1 {
+    margin: 20px 0;
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -2.8px;
+}
+
+.check-email-intro h1 span {
+    display: block;
+    color: #ffbd24;
+}
+
+.check-email-intro p {
+    max-width: 490px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.check-email-footer {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 3px;
+}
+
+/* RIGHT SIDE */
+
+.check-email-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 65px clamp(35px, 5vw, 75px);
+    color: #ffffff;
+}
+
+.check-email-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 82px;
+    height: 82px;
+    margin-bottom: 32px;
+
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 24px;
+
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+.check-email-icon svg {
+    width: 48px;
+    height: 48px;
+}
+
+.check-email-panel .auth-eyebrow {
+    color: #ffbd24;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.check-email-panel h2 {
+    margin: 15px 0 12px;
+    font-size: clamp(32px, 4vw, 45px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.check-email-description,
+.check-email-instructions {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.check-email-address {
+    width: 100%;
+    margin: 12px 0 18px;
+    padding: 17px 20px;
+
+    overflow-wrap: anywhere;
+
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+
+    border: 1px solid rgba(255, 189, 36, 0.35);
+    border-radius: 13px;
+
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.check-email-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    margin-top: 25px;
+    padding: 17px;
+
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 13px;
+
+    background: rgba(255, 255, 255, 0.065);
+}
+
+.check-email-notice>span {
+    color: #ffbd24;
+    font-size: 19px;
+}
+
+.check-email-notice p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.check-email-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    margin-top: 30px;
+    padding: 16px 22px;
+
+    color: #061b49;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+
+    border-radius: 12px;
+    background: #ffbd24;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.check-email-login:hover {
+    transform: translateY(-3px);
+    background: #ffca48;
+    box-shadow: 0 12px 30px rgba(255, 189, 36, 0.2);
+}
+
+.check-email-login span {
+    font-size: 19px;
+    transition: transform 0.25s ease;
+}
+
+.check-email-login:hover span {
+    transform: translateX(5px);
+}
+
+.check-email-bottom {
+    width: 100%;
+    margin-top: 22px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+    .check-email-page {
+        padding: 20px;
+    }
+
+    .check-email-shell {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+        min-height: auto;
+    }
+
+    .check-email-info {
+        min-height: 300px;
+        padding: 35px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .check-email-intro {
+        margin: 55px 0 25px;
+    }
+
+    .check-email-intro h1 {
+        font-size: 45px;
+    }
+
+    .check-email-footer {
+        display: none;
+    }
+
+    .check-email-panel {
+        padding: 45px 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .check-email-page {
+        padding: 12px;
+    }
+
+    .check-email-shell {
+        border-radius: 22px;
+    }
+
+    .check-email-info {
+        min-height: 250px;
+        padding: 25px;
+    }
+
+    .check-email-brand {
+        font-size: 17px;
+    }
+
+    .check-email-brand img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .check-email-intro {
+        margin: 40px 0 10px;
+    }
+
+    .check-email-intro h1 {
+        font-size: 37px;
+        letter-spacing: -1.5px;
+    }
+
+    .check-email-intro p {
+        font-size: 13px;
+    }
+
+    .check-email-panel {
+        padding: 35px 24px;
+    }
+
+    .check-email-panel h2 {
+        font-size: 34px;
+    }
+
+    .check-email-icon {
+        width: 70px;
+        height: 70px;
+        margin-bottom: 25px;
+    }
+}
+
+/* =========================================
+   PHOENIX TUTELAGE
+   EMAIL VERIFICATION PAGE
+========================================= */
+
+.verification-shell {
+    grid-template-columns: 1fr 0.9fr;
+}
+
+/* STATUS ICON */
+
+.verification-status-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 90px;
+    height: 90px;
+    margin-bottom: 32px;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 26px;
+
+    background: rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+.verification-status-icon svg {
+    width: 52px;
+    height: 52px;
+}
+
+/* LOADING */
+
+.verification-status-icon.loading {
+    color: #ffbd24;
+    border-color: rgba(255, 189, 36, 0.3);
+    background: rgba(255, 189, 36, 0.08);
+}
+
+/* SUCCESS */
+
+.verification-status-icon.success {
+    color: #65e6a0;
+    border-color: rgba(101, 230, 160, 0.3);
+    background: rgba(101, 230, 160, 0.09);
+}
+
+.success-notice {
+    border-color: rgba(101, 230, 160, 0.2);
+    background: rgba(101, 230, 160, 0.07);
+}
+
+.success-notice>span {
+    color: #65e6a0;
+}
+
+/* ERROR */
+
+.verification-status-icon.error {
+    color: #ff8b8b;
+    border-color: rgba(255, 139, 139, 0.3);
+    background: rgba(255, 139, 139, 0.08);
+}
+
+.error-notice {
+    border-color: rgba(255, 139, 139, 0.2);
+    background: rgba(255, 139, 139, 0.07);
+}
+
+.error-notice>span {
+    color: #ff8b8b;
+}
+
+/* VERIFICATION MESSAGE */
+
+.verification-message {
+    width: 100%;
+    margin: 8px 0 12px;
+
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* STATUS NOTICE */
+
+.verification-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    width: 100%;
+    margin-top: 22px;
+    padding: 18px;
+
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, 0.065);
+}
+
+.verification-notice>span {
+    flex-shrink: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffbd24;
+}
+
+.verification-notice p {
+    margin: 0;
+
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 12px;
+    line-height: 1.85;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .verification-shell {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .verification-status-icon {
+        width: 76px;
+        height: 76px;
+        margin-bottom: 25px;
+        border-radius: 22px;
+    }
+
+    .verification-status-icon svg {
+        width: 44px;
+        height: 44px;
+    }
+
+    .verification-message {
+        font-size: 13px;
+    }
+
+    .verification-notice {
+        padding: 15px;
+    }
+}
+
+/* =========================================
+   FORGOT PASSWORD PAGE
+========================================= */
+
+.forgot-password-shell {
+    grid-template-columns: 1fr 0.9fr;
+}
+
+.forgot-password-panel {
+    justify-content: center;
+}
+
+.forgot-password-icon {
+    width: 76px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 26px;
+    color: var(--phoenix-blue);
+    background: rgba(7, 82, 189, 0.08);
+    border: 1px solid rgba(7, 82, 189, 0.12);
+    border-radius: 22px;
+}
+
+.forgot-password-icon svg {
+    width: 42px;
+    height: 42px;
+}
+
+.forgot-password-panel h2 {
+    margin: 12px 0;
+    color: var(--phoenix-navy);
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 750;
+    letter-spacing: -1.2px;
+}
+
+.forgot-password-description {
+    max-width: 410px;
+    margin: 0 0 30px;
+    color: var(--phoenix-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.forgot-password-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.forgot-password-form label {
+    color: var(--phoenix-text);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.forgot-password-form input {
+    width: 100%;
+    height: 54px;
+    padding: 0 17px;
+    color: var(--phoenix-text);
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--phoenix-border);
+    border-radius: 13px;
+    outline: none;
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.forgot-password-form input::placeholder {
+    color: #9aa7bb;
+}
+
+.forgot-password-form input:focus {
+    border-color: var(--phoenix-blue);
+    box-shadow: 0 0 0 4px rgba(7, 82, 189, 0.09);
+}
+
+.forgot-password-form button {
+    width: 100%;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+    color: #061b49;
+    background: var(--phoenix-gold);
+    border: none;
+    border-radius: 13px;
+    font-size: 14px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.forgot-password-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 22px rgba(255, 189, 36, 0.22);
+}
+
+.forgot-password-form button span {
+    font-size: 19px;
+}
+
+.forgot-password-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    align-self: flex-start;
+    margin-top: 25px;
+    color: var(--phoenix-blue);
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.forgot-password-back:hover {
+    color: var(--phoenix-navy);
+}
+
+.forgot-password-back span {
+    font-size: 18px;
+}
+
+@media (max-width: 900px) {
+    .forgot-password-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .forgot-password-panel {
+        padding: 48px 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .forgot-password-panel {
+        padding: 36px 24px;
+    }
+
+    .forgot-password-icon {
+        width: 66px;
+        height: 66px;
+        border-radius: 19px;
+    }
+
+    .forgot-password-panel h2 {
+        font-size: 28px;
+    }
+}

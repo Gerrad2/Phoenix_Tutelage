@@ -11,6 +11,8 @@ export default function ConditionalSiteHeader() {
         "/signup",
         "/forgot-password",
         "/reset-password",
+        "/check-email",
+        "/verify-email",
     ];
 
     if (authPages.includes(pathname)) {

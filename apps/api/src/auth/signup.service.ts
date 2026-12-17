@@ -139,7 +139,7 @@ export class SignupService {
             await client.query(
                 `insert into public.auth_email_verifications
                     (user_id, token_hash, purpose, target_email, expires_at)
-                 values ($1, $2, 'signup', $3, now() + interval '24 hours')`,
+                 values ($1, $2, 'signup', $3, now() + interval '5 minutes')`,
                 [userId, tokenHash, email],
             );
 
