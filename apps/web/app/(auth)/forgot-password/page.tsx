@@ -3,9 +3,57 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { apiRequest } from "../../../lib/api";
 
 export default function ForgotPasswordPage() {
+    const router = useRouter();
+
     const [email, setEmail] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [error, setError] = useState("");
+
+    async function handleSubmit(
+        event: React.FormEvent<HTMLFormElement>
+    ) {
+        event.preventDefault();
+
+        if (isSubmitting) return;
+
+        setError("");
+        setIsSubmitting(true);
+
+        const cleanEmail = email.trim().toLowerCase();
+
+        try {
+            await apiRequest<{
+                ok: boolean;
+                message: string;
+            }>("/auth/otp/password-reset/request", {
+                method: "POST",
+                body: JSON.stringify({
+                    email: cleanEmail,
+                }),
+            });
+
+            // Keep the email for the OTP verification page.
+            sessionStorage.setItem(
+                "phoenix_password_reset_email",
+                cleanEmail
+            );
+
+            router.push("/verify-otp");
+
+        } catch (err) {
+            setError(
+                err instanceof Error
+                    ? err.message
+                    : "Something went wrong. Please try again."
+            );
+
+            setIsSubmitting(false);
+        }
+    }
 
     return (
         <main className="phoenix-auth forgot-password-page">
@@ -54,24 +102,35 @@ export default function ForgotPasswordPage() {
                 <section className="check-email-panel forgot-password-panel">
 
                     <div className="forgot-password-icon">
-                        <svg viewBox="0 0 64 64" fill="none"
-                            aria-hidden="true">
+                        <svg
+                            viewBox="0 0 64 64"
+                            fill="none"
+                            aria-hidden="true"
+                        >
                             <rect
-                                x="11" y="27" width="42" height="29"
+                                x="11"
+                                y="27"
+                                width="42"
+                                height="29"
                                 rx="6"
                                 stroke="currentColor"
                                 strokeWidth="3"
                             />
+
                             <path
                                 d="M20 27V19C20 12.4 25.4 7 32 7C38.6 7 44 12.4 44 19V27"
                                 stroke="currentColor"
                                 strokeWidth="3"
                                 strokeLinecap="round"
                             />
+
                             <circle
-                                cx="32" cy="40" r="4"
+                                cx="32"
+                                cy="40"
+                                r="4"
                                 fill="#ffbd24"
                             />
+
                             <path
                                 d="M32 44V48"
                                 stroke="#ffbd24"
@@ -89,11 +148,14 @@ export default function ForgotPasswordPage() {
 
                     <p className="forgot-password-description">
                         It happens. Enter the email address associated
-                        with your Phoenix account and we'll help you
-                        reset your password.
+                        with your Phoenix account and we'll send you
+                        a verification code to continue.
                     </p>
 
-                    <form className="forgot-password-form">
+                    <form
+                        className="forgot-password-form"
+                        onSubmit={handleSubmit}
+                    >
                         <label htmlFor="recovery-email">
                             Email Address
                         </label>
@@ -109,10 +171,28 @@ export default function ForgotPasswordPage() {
                             }
                             autoComplete="email"
                             required
+                            disabled={isSubmitting}
                         />
 
-                        <button type="submit">
-                            Send Reset Link <span>→</span>
+                        {error && (
+                            <p
+                                className="auth-error"
+                                role="alert"
+                            >
+                                {error}
+                            </p>
+                        )}
+
+                        <button
+                            type="submit"
+                            disabled={isSubmitting}
+                        >
+                            {isSubmitting
+                                ? "Processing..."
+                                : "Send Verification Code"
+                            }
+
+                            {!isSubmitting && <span>→</span>}
                         </button>
                     </form>
 

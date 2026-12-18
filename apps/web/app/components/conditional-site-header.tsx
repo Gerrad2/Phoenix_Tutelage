@@ -13,6 +13,7 @@ export default function ConditionalSiteHeader() {
         "/reset-password",
         "/check-email",
         "/verify-email",
+        "/verify-otp",
     ];
 
     if (authPages.includes(pathname)) {

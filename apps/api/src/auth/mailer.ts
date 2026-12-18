@@ -39,3 +39,23 @@ export async function sendExistingAccountNotice(to: string): Promise<void> {
     }
     throw new Error(`No email provider is configured for EMAIL_MODE=${MODE}.`);
 }
+
+/**
+ * Sends a password reset email.
+ *
+ * In development, the reset link is printed to the API terminal.
+ * A real email provider will be connected later.
+ */
+export async function sendPasswordResetEmail(
+    to: string,
+    rawToken: string,
+): Promise<void> {
+    const link = `${process.env.APP_URL}/reset-password?token=${encodeURIComponent(rawToken)}`;
+
+    if (MODE === 'console') {
+        logger.log(`[DEV ONLY] Password reset link for ${to}: ${link}`);
+        return;
+    }
+
+    throw new Error(`No email provider is configured for EMAIL_MODE=${MODE}.`);
+}

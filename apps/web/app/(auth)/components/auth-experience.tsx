@@ -36,8 +36,52 @@ export default function AuthExperience({
         setMessageType("");
 
         if (isLogin) {
-            setFormMessage("Login functionality is not connected yet.");
-            setMessageType("error");
+            const form = event.currentTarget;
+            const formData = new FormData(form);
+
+            const email = String(formData.get("email") || "").trim();
+            const password = String(formData.get("password") || "");
+            const rememberMe = formData.get("remember") === "on";
+
+            if (!email || !password) {
+                setFormMessage("Please enter your email and password.");
+                setMessageType("error");
+                return;
+            }
+
+            try {
+                setIsSubmitting(true);
+
+                await apiRequest<{
+                    ok: boolean;
+                    message: string;
+                    expiresAt: string;
+                }>("/auth/login", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        email,
+                        password,
+                        rememberMe,
+                    }),
+                });
+
+                router.push("/dashboard");
+                router.refresh();
+                return;
+
+            } catch (error) {
+                setFormMessage(
+                    error instanceof Error
+                        ? error.message
+                        : "Unable to sign in. Please try again."
+                );
+
+                setMessageType("error");
+
+            } finally {
+                setIsSubmitting(false);
+            }
+
             return;
         }
         const form = event.currentTarget;
@@ -521,7 +565,9 @@ export default function AuthExperience({
                             >
                                 <span>
                                     {isSubmitting
-                                        ? "Creating account..."
+                                        ? isLogin
+                                            ? "Signing in..."
+                                            : "Creating account..."
                                         : isLogin
                                             ? "Sign in"
                                             : "Create account"}
