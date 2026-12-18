@@ -2653,3 +2653,309 @@ img[src*="phoenix-logo.png"] {
     color: var(--phoenix-gold);
     font-weight: 800;
 }
+
+/* =========================================
+   PHOENIX — RESEND VERIFICATION
+========================================= */
+
+.check-email-resend {
+    width: 100%;
+    margin-top: 22px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    background: rgba(243, 246, 253, 0.55);
+    border: 1px solid rgba(7, 82, 189, 0.10);
+    border-radius: 16px;
+
+    text-align: center;
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.check-email-resend>p:first-child {
+    margin: 0;
+    color: var(--phoenix-text, #102754);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Resend button */
+
+.check-email-resend button {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    border: 1px solid rgba(7, 82, 189, 0.16);
+    border-radius: 11px;
+
+    background: var(--phoenix-navy, #061b49);
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 14px rgba(6, 27, 73, 0.12);
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease,
+        opacity 0.25s ease;
+}
+
+.check-email-resend button:hover:not(:disabled) {
+    background: var(--phoenix-blue, #0752bd);
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(7, 82, 189, 0.20);
+}
+
+.check-email-resend button:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+}
+
+.check-email-resend button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+    box-shadow: none;
+}
+
+/* Keyboard accessibility */
+
+.check-email-resend button:focus-visible {
+    outline: 3px solid var(--phoenix-gold, #ffbd24);
+    outline-offset: 3px;
+}
+
+/* Response message */
+
+.check-email-resend-message {
+    width: 100%;
+    margin: 0;
+    padding: 11px 13px;
+
+    border-radius: 10px;
+
+    background: rgba(7, 82, 189, 0.07);
+    border: 1px solid rgba(7, 82, 189, 0.13);
+
+    color: var(--phoenix-navy, #061b49);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+    animation: phoenixResendMessage 0.3s ease both;
+}
+
+@keyframes phoenixResendMessage {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Countdown state */
+
+.check-email-resend button:disabled:not(:empty) {
+    background: rgba(6, 27, 73, 0.08);
+    border-color: rgba(6, 27, 73, 0.08);
+    color: var(--phoenix-navy, #061b49);
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .check-email-resend {
+        margin-top: 18px;
+        padding: 16px;
+        border-radius: 13px;
+    }
+
+    .check-email-resend button {
+        min-height: 44px;
+        font-size: 12px;
+    }
+
+    .check-email-resend-message {
+        font-size: 11px;
+    }
+}
+
+/* =========================================
+   PHOENIX — VERIFICATION RESEND SECTION
+========================================= */
+
+.verification-resend {
+    width: 100%;
+    margin-top: 22px;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    background: rgba(243, 246, 253, 0.55);
+    border: 1px solid rgba(7, 82, 189, 0.10);
+    border-radius: 16px;
+}
+
+.verification-resend label {
+    color: var(--phoenix-text, #102754);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.verification-resend input {
+    width: 100%;
+    height: 48px;
+    padding: 0 15px;
+
+    border: 1px solid var(--phoenix-border, #e2e8f4);
+    border-radius: 10px;
+
+    background: #ffffff;
+    color: var(--phoenix-text, #102754);
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.verification-resend input::placeholder {
+    color: #9aa7bb;
+}
+
+.verification-resend input:focus {
+    border-color: var(--phoenix-blue, #0752bd);
+    box-shadow: 0 0 0 3px rgba(7, 82, 189, 0.09);
+}
+
+.verification-resend input:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Resend button */
+
+.verification-resend .check-email-login {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 2px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    border: none;
+    border-radius: 11px;
+
+    background: var(--phoenix-navy, #061b49);
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        opacity 0.25s ease;
+}
+
+.verification-resend .check-email-login:hover:not(:disabled) {
+    background: var(--phoenix-blue, #0752bd);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(7, 82, 189, 0.18);
+}
+
+.verification-resend .check-email-login:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.verification-resend .check-email-login:focus-visible {
+    outline: 3px solid var(--phoenix-gold, #ffbd24);
+    outline-offset: 3px;
+}
+
+/* Response message */
+
+.verification-resend .verification-message {
+    width: 100%;
+    margin: 0;
+    padding: 11px 13px;
+
+    border-radius: 10px;
+
+    background: rgba(7, 82, 189, 0.07);
+    border: 1px solid rgba(7, 82, 189, 0.13);
+
+    color: var(--phoenix-navy, #061b49);
+    font-size: 12px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+    animation: phoenixResendMessage 0.3s ease both;
+}
+
+/* Back to signup */
+
+.verification-back-link {
+    display: inline-block;
+    margin-top: 16px;
+
+    color: var(--phoenix-muted, #66758f);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+.verification-back-link:hover {
+    color: var(--phoenix-blue, #0752bd);
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .verification-resend {
+        padding: 16px;
+        border-radius: 13px;
+    }
+
+    .verification-resend .check-email-login {
+        font-size: 12px;
+    }
+}

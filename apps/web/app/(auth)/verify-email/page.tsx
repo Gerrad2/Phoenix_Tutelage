@@ -13,6 +13,12 @@ export default function VerifyEmailPage() {
         "Please wait while we confirm your email address."
     );
 
+    const [email, setEmail] = useState("");
+    const [resending, setResending] = useState(false);
+    const [resendMessage, setResendMessage] = useState("");
+    const [countdown, setCountdown] = useState(0);
+
+    // Verify the email address using the URL token.
     useEffect(() => {
         const token = new URLSearchParams(window.location.search).get("token");
 
@@ -37,6 +43,54 @@ export default function VerifyEmailPage() {
                 setMessage(error.message);
             });
     }, []);
+
+    // Resend countdown.
+    useEffect(() => {
+        if (countdown <= 0) return;
+
+        const timer = window.setTimeout(() => {
+            setCountdown((previous) => previous - 1);
+        }, 1000);
+
+        return () => window.clearTimeout(timer);
+    }, [countdown]);
+
+    // Request another verification email.
+    async function handleResend() {
+        const cleanEmail = email.trim().toLowerCase();
+
+        if (!cleanEmail) {
+            setResendMessage("Enter your email address first.");
+            return;
+        }
+
+        setResending(true);
+        setResendMessage("");
+
+        try {
+            const result = await apiRequest<{
+                ok: boolean;
+                message: string;
+            }>("/auth/resend-verification", {
+                method: "POST",
+                body: JSON.stringify({
+                    email: cleanEmail,
+                }),
+            });
+
+            setResendMessage(result.message);
+            setCountdown(60);
+
+        } catch (error) {
+            setResendMessage(
+                error instanceof Error
+                    ? error.message
+                    : "Unable to resend your verification email."
+            );
+        } finally {
+            setResending(false);
+        }
+    }
 
     return (
         <main className="phoenix-auth verification-page">
@@ -158,7 +212,11 @@ export default function VerifyEmailPage() {
                                 : "Verification failed."}
                     </h2>
 
-                    <p className="verification-message" role="status" aria-live="polite">
+                    <p
+                        className="verification-message"
+                        role="status"
+                        aria-live="polite"
+                    >
                         {message}
                     </p>
 
@@ -196,17 +254,62 @@ export default function VerifyEmailPage() {
                             <div className="verification-notice error-notice">
                                 <span>!</span>
                                 <p>
-                                    Verification links expire after 5 minutes.
-                                    If your link has expired, you may need
-                                    to register again.
+                                    Your verification link may have expired
+                                    or already been used. You can request
+                                    another confirmation link below.
                                 </p>
+                            </div>
+
+                            <div className="verification-resend">
+                                <label htmlFor="verification-email">
+                                    Email address
+                                </label>
+
+                                <input
+                                    id="verification-email"
+                                    type="email"
+                                    placeholder="Enter your registered email"
+                                    value={email}
+                                    onChange={(event) => {
+                                        setEmail(event.target.value);
+                                        setResendMessage("");
+                                    }}
+                                    autoComplete="email"
+                                    disabled={resending}
+                                />
+
+                                <button
+                                    type="button"
+                                    className="check-email-login"
+                                    onClick={handleResend}
+                                    disabled={resending || countdown > 0}
+                                >
+                                    {resending
+                                        ? "Sending..."
+                                        : countdown > 0
+                                            ? `Resend available in ${countdown}s`
+                                            : "Resend Verification Email"}
+                                    {!resending && countdown === 0 && (
+                                        <span>→</span>
+                                    )}
+                                </button>
+
+                                {resendMessage && (
+                                    <p
+                                        className="verification-message"
+                                        role="status"
+                                        aria-live="polite"
+                                    >
+                                        {resendMessage}
+                                    </p>
+                                )}
                             </div>
 
                             <Link
                                 href="/signup"
-                                className="check-email-login"
+                                className="verification-back-link"
                             >
-                                Return to Sign Up <span>→</span>
+                                Return to Sign Up
                             </Link>
                         </>
                     )}

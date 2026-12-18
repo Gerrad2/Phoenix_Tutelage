@@ -3,14 +3,66 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { apiRequest } from "../../../lib/api";
 
 export default function CheckEmailPage() {
     const [email, setEmail] = useState("");
+    const [resending, setResending] = useState(false);
+    const [countdown, setCountdown] = useState(60);
+    const [resendMessage, setResendMessage] = useState("");
 
     useEffect(() => {
         const params = new URLSearchParams(window.location.search);
         setEmail(params.get("email") || "");
     }, []);
+
+    // Resend countdown.
+    useEffect(() => {
+        if (countdown <= 0) return;
+
+        const timer = window.setTimeout(() => {
+            setCountdown((previous) => previous - 1);
+        }, 1000);
+
+        return () => window.clearTimeout(timer);
+    }, [countdown]);
+
+    // Request a new verification email.
+    async function handleResend() {
+        const cleanEmail = email.trim().toLowerCase();
+
+        if (!cleanEmail) {
+            setResendMessage("Your email address is missing.");
+            return;
+        }
+
+        setResending(true);
+        setResendMessage("");
+
+        try {
+            const result = await apiRequest<{
+                ok: boolean;
+                message: string;
+            }>("/auth/resend-verification", {
+                method: "POST",
+                body: JSON.stringify({
+                    email: cleanEmail,
+                }),
+            });
+
+            setResendMessage(result.message);
+            setCountdown(60);
+
+        } catch (error) {
+            setResendMessage(
+                error instanceof Error
+                    ? error.message
+                    : "Unable to resend your verification email."
+            );
+        } finally {
+            setResending(false);
+        }
+    }
 
     return (
         <main className="phoenix-auth check-email-page">
@@ -138,6 +190,39 @@ export default function CheckEmailPage() {
                     >
                         Return to Login <span>→</span>
                     </Link>
+
+                    {/* RESEND VERIFICATION EMAIL */}
+                    <div className="check-email-resend">
+
+                        <p>Didn't receive the email?</p>
+
+                        <button
+                            type="button"
+                            onClick={handleResend}
+                            disabled={
+                                resending ||
+                                countdown > 0 ||
+                                !email
+                            }
+                        >
+                            {resending
+                                ? "Sending..."
+                                : countdown > 0
+                                    ? `Resend available in 00:${String(countdown).padStart(2, "0")}`
+                                    : "Resend Verification Email"}
+                        </button>
+
+                        {resendMessage && (
+                            <p
+                                className="check-email-resend-message"
+                                role="status"
+                                aria-live="polite"
+                            >
+                                {resendMessage}
+                            </p>
+                        )}
+
+                    </div>
 
                     <p className="check-email-bottom">
                         Already verified your email? You can sign in.

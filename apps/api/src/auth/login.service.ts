@@ -106,24 +106,6 @@ export class LoginService {
                 );
             }
 
-            // Check account status.
-            if (user.status !== 'active') {
-                await client.query('COMMIT');
-
-                throw new Error(
-                    'Your account is not available for login.',
-                );
-            }
-
-            // An active account must also have a verified email.
-            if (!user.email_verified_at) {
-                await client.query('COMMIT');
-
-                throw new Error(
-                    'Please verify your email before signing in.',
-                );
-            }
-
             // Verify the supplied password against the Argon2id hash.
             const passwordIsValid = await verifyPassword(
                 user.password_hash,
@@ -169,6 +151,26 @@ export class LoginService {
                 }
 
                 throw new Error('Invalid email or password.');
+            }
+
+            // Check account status after confirming the password.
+            if (
+                user.status === 'pending_verification' ||
+                !user.email_verified_at
+            ) {
+                await client.query('COMMIT');
+
+                throw new Error(
+                    'Please verify your email before signing in.',
+                );
+            }
+
+            if (user.status !== 'active') {
+                await client.query('COMMIT');
+
+                throw new Error(
+                    'Your account is not available for login.',
+                );
             }
 
             // Successful login: reset failed attempts.

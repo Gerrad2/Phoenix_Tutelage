@@ -18,6 +18,8 @@ import {
     type SignupAccountType,
 } from './signup.service';
 
+import { EmailVerificationService } from './email-verification.service';
+
 // Validation rules.
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
@@ -124,7 +126,10 @@ function parseSignupBody(body: unknown): SignupBody {
 
 @Controller('auth')
 export class AuthController {
-    constructor(private readonly signup: SignupService) { }
+    constructor(
+        private readonly signup: SignupService,
+        private readonly emailVerification: EmailVerificationService,
+    ) { }
 
     // POST /auth/signup
     @Post('signup')
@@ -145,5 +150,26 @@ export class AuthController {
             accountType,
             dateOfBirth,
         );
+    }
+    // POST /auth/resend-verification
+    @Post('resend-verification')
+    @HttpCode(200)
+    async resendVerification(@Body() body: unknown) {
+        const raw = (body ?? {}) as Record<string, unknown>;
+
+        if (typeof raw['email'] !== 'string') {
+            throw new BadRequestException('Enter a valid email address.');
+        }
+
+        const email = raw['email'].trim().toLowerCase();
+
+        if (
+            email.length > MAX_EMAIL ||
+            !EMAIL_PATTERN.test(email)
+        ) {
+            throw new BadRequestException('Enter a valid email address.');
+        }
+
+        return this.emailVerification.resendVerificationEmail(email);
     }
 }
