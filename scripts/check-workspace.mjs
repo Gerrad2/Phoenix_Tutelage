@@ -7,7 +7,7 @@ const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 const [major] = process.versions.node.split('.').map(Number);
 if (major < 20 || major >= 23) errors.push(`Node ${process.versions.node} is outside 20-22`);
 
-if (pkg.packageManager !== 'pnpm@12.29.0') errors.push('packageManager must pin pnpm@12.29.0');
+if (pkg.packageManager !== 'pnpm@12.30.1') errors.push('packageManager must pin pnpm@12.30.1');
 
 if (!existsSync('pnpm-workspace.yaml')) errors.push('pnpm-workspace.yaml is missing');
 if (!existsSync('tsconfig.base.json')) errors.push('tsconfig.base.json is missing');
