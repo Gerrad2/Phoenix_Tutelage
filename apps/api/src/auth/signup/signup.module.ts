@@ -35,6 +35,8 @@ import { SignupEmailService } from './services/signup-email.service';
 
     exports: [
         SignupService,
+        EmailNormalizerService,
+        AccountCheckerService,
     ],
 })
 export class SignupModule { }
