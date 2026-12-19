@@ -1,14 +1,16 @@
 /**
  * Email verification controller
  *
- * Handles requests to verify a user's email address.
+ * Handles email verification and requests for a fresh confirmation email.
  */
 
 import {
+    BadRequestException,
+    Body,
     Controller,
     Get,
+    Post,
     Query,
-    BadRequestException,
 } from '@nestjs/common';
 
 import { EmailVerificationService } from './email-verification.service';
@@ -31,5 +33,30 @@ export class EmailVerificationController {
         }
 
         return this.verification.verifyEmail(token);
+    }
+
+    /**
+     * POST /auth/resend-verification
+     * Body: { email: string }
+     */
+    @Post('resend-verification')
+    async resendVerificationEmail(
+        @Body('email') email?: string,
+    ) {
+        if (typeof email !== 'string' || !email.trim()) {
+            throw new BadRequestException(
+                'Email address is required.',
+            );
+        }
+
+        const cleanEmail = email.trim().toLowerCase();
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+            throw new BadRequestException(
+                'Enter a valid email address.',
+            );
+        }
+
+        return this.verification.resendVerificationEmail(cleanEmail);
     }
 }
