@@ -41,9 +41,9 @@ export default function CheckEmailPage() {
 
         try {
             const result = await apiRequest<{
-                ok: boolean;
+                success: boolean;
                 message: string;
-            }>("/auth/resend-verification", {
+            }>("/auth/email-verification/resend", {
                 method: "POST",
                 body: JSON.stringify({
                     email: cleanEmail,

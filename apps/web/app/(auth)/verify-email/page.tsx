@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { apiRequest } from "../../../lib/api";
@@ -17,10 +17,18 @@ export default function VerifyEmailPage() {
     const [resending, setResending] = useState(false);
     const [resendMessage, setResendMessage] = useState("");
     const [countdown, setCountdown] = useState(0);
+    const verificationStarted = useRef(false);
 
     // Verify the email address using the URL token.
     useEffect(() => {
-        const token = new URLSearchParams(window.location.search).get("token");
+        // Prevent duplicate verification requests.
+        if (verificationStarted.current) return;
+
+        verificationStarted.current = true;
+
+        const token = new URLSearchParams(
+            window.location.search
+        ).get("token");
 
         if (!token) {
             setStatus("error");
@@ -29,11 +37,12 @@ export default function VerifyEmailPage() {
         }
 
         apiRequest<{
-            ok: boolean;
+            success: boolean;
             message: string;
-        }>(
-            `/auth/verify-email?token=${encodeURIComponent(token)}`
-        )
+        }>("/auth/email-verification/verify", {
+            method: "POST",
+            body: JSON.stringify({ token }),
+        })
             .then((result) => {
                 setStatus("success");
                 setMessage(result.message);
@@ -69,9 +78,9 @@ export default function VerifyEmailPage() {
 
         try {
             const result = await apiRequest<{
-                ok: boolean;
+                success: boolean;
                 message: string;
-            }>("/auth/resend-verification", {
+            }>("/auth/email-verification/resend", {
                 method: "POST",
                 body: JSON.stringify({
                     email: cleanEmail,
